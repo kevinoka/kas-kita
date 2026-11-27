@@ -79,7 +79,7 @@ h2 a,h2 button{font-size:14px;font-weight:600;color:var(--brand2);text-decoratio
 .donut{display:flex;justify-content:center;padding:16px 0 6px}
 .donut svg{width:180px;height:180px}
 .leg{display:flex;flex-direction:column;gap:8px}
-.lg{display:grid;grid-template-columns:auto 1fr auto;gap:4px 8px;align-items:center;font-size:13px}
+.lg{display:grid;grid-template-columns:auto 1fr auto;gap:4px 8px;align-items:center;font-size:13px;width:100%;text-align:left;padding:4px 0;border-radius:8px}.lg:active{background:var(--soft)}.lg:focus-visible{outline:2px solid var(--brand2);outline-offset:2px}
 .lg i{width:10px;height:10px;border-radius:3px;display:block}
 .lg .p{grid-column:2/4;height:6px;border-radius:9px;background:var(--line);overflow:hidden}
 .lg .p span{display:block;height:100%;border-radius:9px}
@@ -313,8 +313,8 @@ function donutSvg(items, total) {
   const arcs = items.map((it, i) => { const len = total ? it.v / total * C : 0; const s = `<circle r="${R}" cx="75" cy="75" fill="none" stroke="${PAL[i % PAL.length]}" stroke-width="20" stroke-dasharray="${Math.max(0, len - 1.5)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 75 75)"/>`; off += len; return s; }).join('');
   return `<svg viewBox="0 0 150 150" role="img" aria-label="Pengeluaran per kategori"><circle r="${R}" cx="75" cy="75" fill="none" stroke="var(--line)" stroke-width="20"/>${arcs}<text x="75" y="70" text-anchor="middle" font-size="11" fill="var(--mut)">Pengeluaran</text><text x="75" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">${esc(rpS(total))}</text></svg>`;
 }
-function legend(entries, total, colored, off = 0) {
-  return entries.map((it, i) => { const p = total ? it.v / total * 100 : 0; const col = colored ? PAL[(i + off) % PAL.length] : 'var(--in)'; return `<div class="lg"><i style="background:${col}"></i><span>${esc(it.k)}</span><span class="v">${rp(it.v)}</span><div class="p"><span style="width:${p.toFixed(1)}%;background:${col}"></span></div></div>`; }).join('');
+function legend(entries, total, colored, jenis) {
+  return entries.map((it, i) => { const p = total ? it.v / total * 100 : 0; const col = colored ? PAL[i % PAL.length] : 'var(--in)'; return `<button class="lg" data-katlist="${esc(it.k)}" data-kj="${jenis}" aria-label="Lihat rincian ${esc(it.k)}"><i style="background:${col}"></i><span>${esc(it.k)}</span><span class="v">${rp(it.v)}${ic('chevron-right').replace('class="ic"', 'class="ic" style="width:16px;height:16px;vertical-align:-3px;margin-left:2px;color:var(--mut)"')}</span><div class="p"><span style="width:${p.toFixed(1)}%;background:${col}"></span></div></button>`; }).join('');
 }
 function vRingkasan() {
   const k = S.bulan, o = sums(k), sisa = o.masuk - o.keluar;
@@ -325,12 +325,12 @@ function vRingkasan() {
   return `<div class="top"><div><div class="sub">Ringkasan</div><h1>Uang ke mana saja</h1></div></div>
   <div class="monthbar"><button class="iconbtn" data-month="-1" aria-label="Bulan sebelumnya">${ic('chevron-left')}</button><b>${ymLabel(k)}</b><button class="iconbtn" data-month="1" aria-label="Bulan berikutnya">${ic('chevron-right')}</button></div>
   <div class="stats"><div class="stat"><small>Masuk</small><b style="color:var(--in)">${rpS(o.masuk)}</b></div><div class="stat"><small>Keluar</small><b style="color:var(--out)">${rpS(o.keluar)}</b></div><div class="stat"><small>Sisa</small><b>${rpS(sisa)}</b></div></div>
-  <h2>Pengeluaran per kategori</h2>
-  <div class="card">${kat.length ? `<div class="donut">${donutSvg(kat, o.keluar)}</div><div class="leg" style="padding:8px 0 14px">${legend(kat, o.keluar, true)}</div>` : '<div class="empty">Belum ada pengeluaran di bulan ini.</div>'}</div>
+  <h2>Pengeluaran per kategori</h2><p class="meta" style="margin:-6px 2px 10px">Ketuk kategori untuk lihat rinciannya.</p>
+  <div class="card">${kat.length ? `<div class="donut">${donutSvg(kat, o.keluar)}</div><div class="leg" style="padding:8px 0 14px">${legend(kat, o.keluar, true, 'Pengeluaran')}</div>` : '<div class="empty">Belum ada pengeluaran di bulan ini.</div>'}</div>
   <h2>6 bulan terakhir</h2>
   <div class="card"><div class="bars">${months.map(x => `<div class="bar ${x.m === k ? 'cur' : ''}"><div class="pair"><span style="height:${(x.masuk / max * 100).toFixed(1)}%;background:var(--in)" title="Masuk ${rp(x.masuk)}"></span><span style="height:${(x.keluar / max * 100).toFixed(1)}%;background:var(--out)" title="Keluar ${rp(x.keluar)}"></span></div><small>${BLN[+x.m.slice(5) - 1].slice(0, 3)}</small></div>`).join('')}</div><div class="key"><span><i style="background:var(--in)"></i>Masuk</span><span><i style="background:var(--out)"></i>Keluar</span></div></div>
   <h2>Sumber pemasukan</h2>
-  <div class="card"><div class="leg" style="padding:14px 0">${src.length ? legend(src, o.masuk, false) : '<div class="empty">Belum ada pemasukan di bulan ini.</div>'}</div></div>
+  <div class="card"><div class="leg" style="padding:14px 0">${src.length ? legend(src, o.masuk, false, 'Pemasukan') : '<div class="empty">Belum ada pemasukan di bulan ini.</div>'}</div></div>
   <h2>Top up e-wallet</h2>
   <div class="card"><div class="row" style="cursor:default"><span class="b">${ic('wallet')}</span><span class="t"><b>${rp(o.tf)}</b><small>Dipindah ke ShopeePay/GoPay. Tidak dihitung sebagai pengeluaran.</small></span></div></div>`;
 }
@@ -421,6 +421,17 @@ function saveCatat() {
   flush();
 }
 
+/* ---------- rincian kategori ---------- */
+function openKat(k, jenis) {
+  const list = sorted(allTrx().filter(t => ym(t.tanggal) === S.bulan && t.kategori === k && t.jenis === jenis));
+  const total = list.reduce((a, t) => a + t.jumlah, 0);
+  const c = jenis === 'Pemasukan' ? 'in' : 'out';
+  openSheet(`<div class="sheethead"><h3>${esc(k)}</h3><button type="button" class="iconbtn" data-close aria-label="Tutup">${ic('x')}</button></div>
+    <p class="meta" style="margin:0">${ymLabel(S.bulan)} · ${list.length} transaksi</p>
+    <div class="amount"><span class="amt ${c}" style="font-size:32px;font-weight:700">${rp(total)}</span></div>
+    <div class="card">${list.length ? list.map(t => rowHtml(t, true)).join('') : '<div class="empty">Tidak ada transaksi.</div>'}</div>`);
+}
+
 /* ---------- detail & hapus ---------- */
 function openDetail(id, row) {
   const t = allTrx().find(x => (id && x.id === id) || (!id && String(x.row) === row));
@@ -462,6 +473,7 @@ document.addEventListener('click', e => {
   if (d.month) { S.bulan = shiftYm(S.bulan, +d.month); render(); return; }
   if (d.filter) { S.filter = d.filter; render(); return; }
   if (d.jenis) { readForm(); if (F.jenis !== d.jenis) { F.jenis = d.jenis; F.kategori = ''; } drawCatat(); return; }
+  if (d.katlist) return openKat(d.katlist, d.kj);
   if (d.kat) { readForm(); F.kategori = d.kat; drawCatat(); return; }
   if (d.metode) { readForm(); F.metode = F.metode === d.metode ? '' : d.metode; drawCatat(); return; }
   if (d.who) { S.oleh = d.who; document.querySelectorAll('[data-who]').forEach(b => b.classList.toggle('on', b.dataset.who === d.who)); $('#loginErr').textContent = ''; return; }
