@@ -11,13 +11,24 @@ const SHEET_KATEGORI = 'Kategori';
 const BULAN_DIAMBIL = 13; // riwayat yang dikirim ke aplikasi
 
 function doGet(e) {
-  return handle_(e.parameter || {});
+  return handle_((e && e.parameter) || {});
+}
+
+/**
+ * Jalankan fungsi ini dari editor (pilih cekKoneksi lalu Run) untuk mengecek
+ * skrip bisa membaca sheet. Hasilnya muncul di Execution log.
+ */
+function cekKoneksi() {
+  const ss = ss_();
+  if (!ss) throw new Error('Skrip ini belum terikat ke Google Sheet. Buka lewat Ekstensi > Apps Script dari sheet Catatan Keuangan.');
+  Logger.log('Sheet: ' + ss.getName());
+  Logger.log('Kategori: ' + kategori_().length + ', transaksi 13 bulan terakhir: ' + transaksi_().length);
 }
 
 function doPost(e) {
   let body = {};
   try {
-    body = JSON.parse(e.postData.contents || '{}');
+    body = JSON.parse((e && e.postData && e.postData.contents) || '{}');
   } catch (err) {
     return json_({ ok: false, error: 'Format permintaan tidak valid' });
   }
