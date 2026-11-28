@@ -26,6 +26,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
+html{height:100%}body{min-height:100%;min-height:100dvh}
 body{font:16px/1.5 "Plus Jakarta Sans",-apple-system,system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) 0 calc(84px + env(safe-area-inset-bottom))}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
@@ -83,7 +84,10 @@ h2 a,h2 button{font-size:14px;font-weight:600;color:var(--brand2);text-decoratio
 .lg i{width:10px;height:10px;border-radius:3px;display:block}
 .lg .p{grid-column:2/4;height:6px;border-radius:9px;background:var(--line);overflow:hidden}
 .lg .p span{display:block;height:100%;border-radius:9px}
-.lg .v{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lg .v{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.lg .pc{font-weight:500;color:var(--mut);font-size:12px}
+button.donut{width:100%}button.donut:active,button.barsbtn:active{opacity:.7}button.barsbtn{width:100%;display:block}
+#bigfig{width:100%}#bigfig svg{display:block;width:100%}
+.bt{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0 4px}.bt th{font-weight:600;color:var(--mut);text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}.bt th:first-child,.bt td:first-child{text-align:left}.bt td{padding:8px 4px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
 .bars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:170px;padding:14px 0 4px}
 .bar{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%}
 .bar .pair{flex:1;display:flex;gap:3px;align-items:flex-end;width:100%;justify-content:center}
@@ -314,7 +318,7 @@ function donutSvg(items, total) {
   return `<svg viewBox="0 0 150 150" role="img" aria-label="Pengeluaran per kategori"><circle r="${R}" cx="75" cy="75" fill="none" stroke="var(--line)" stroke-width="20"/>${arcs}<text x="75" y="70" text-anchor="middle" font-size="11" fill="var(--mut)">Pengeluaran</text><text x="75" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">${esc(rpS(total))}</text></svg>`;
 }
 function legend(entries, total, colored, jenis) {
-  return entries.map((it, i) => { const p = total ? it.v / total * 100 : 0; const col = colored ? PAL[i % PAL.length] : 'var(--in)'; return `<button class="lg" data-katlist="${esc(it.k)}" data-kj="${jenis}" aria-label="Lihat rincian ${esc(it.k)}"><i style="background:${col}"></i><span>${esc(it.k)}</span><span class="v">${rp(it.v)}${ic('chevron-right').replace('class="ic"', 'class="ic" style="width:16px;height:16px;vertical-align:-3px;margin-left:2px;color:var(--mut)"')}</span><div class="p"><span style="width:${p.toFixed(1)}%;background:${col}"></span></div></button>`; }).join('');
+  return entries.map((it, i) => { const p = total ? it.v / total * 100 : 0; const col = colored ? PAL[i % PAL.length] : 'var(--in)'; return `<button class="lg" data-katlist="${esc(it.k)}" data-kj="${jenis}" aria-label="Lihat rincian ${esc(it.k)}"><i style="background:${col}"></i><span>${esc(it.k)}</span><span class="v">${rp(it.v)} <small class="pc">${p.toFixed(p < 10 ? 1 : 0).replace('.', ',')}%</small>${ic('chevron-right').replace('class="ic"', 'class="ic" style="width:16px;height:16px;vertical-align:-3px;margin-left:2px;color:var(--mut)"')}</span><div class="p"><span style="width:${p.toFixed(1)}%;background:${col}"></span></div></button>`; }).join('');
 }
 function vRingkasan() {
   const k = S.bulan, o = sums(k), sisa = o.masuk - o.keluar;
@@ -325,10 +329,10 @@ function vRingkasan() {
   return `<div class="top"><div><div class="sub">Ringkasan</div><h1>Uang ke mana saja</h1></div></div>
   <div class="monthbar"><button class="iconbtn" data-month="-1" aria-label="Bulan sebelumnya">${ic('chevron-left')}</button><b>${ymLabel(k)}</b><button class="iconbtn" data-month="1" aria-label="Bulan berikutnya">${ic('chevron-right')}</button></div>
   <div class="stats"><div class="stat"><small>Masuk</small><b style="color:var(--in)">${rpS(o.masuk)}</b></div><div class="stat"><small>Keluar</small><b style="color:var(--out)">${rpS(o.keluar)}</b></div><div class="stat"><small>Sisa</small><b>${rpS(sisa)}</b></div></div>
-  <h2>Pengeluaran per kategori</h2><p class="meta" style="margin:-6px 2px 10px">Ketuk kategori untuk lihat rinciannya.</p>
-  <div class="card">${kat.length ? `<div class="donut">${donutSvg(kat, o.keluar)}</div><div class="leg" style="padding:8px 0 14px">${legend(kat, o.keluar, true, 'Pengeluaran')}</div>` : '<div class="empty">Belum ada pengeluaran di bulan ini.</div>'}</div>
-  <h2>6 bulan terakhir</h2>
-  <div class="card"><div class="bars">${months.map(x => `<div class="bar ${x.m === k ? 'cur' : ''}"><div class="pair"><span style="height:${(x.masuk / max * 100).toFixed(1)}%;background:var(--in)" title="Masuk ${rp(x.masuk)}"></span><span style="height:${(x.keluar / max * 100).toFixed(1)}%;background:var(--out)" title="Keluar ${rp(x.keluar)}"></span></div><small>${BLN[+x.m.slice(5) - 1].slice(0, 3)}</small></div>`).join('')}</div><div class="key"><span><i style="background:var(--in)"></i>Masuk</span><span><i style="background:var(--out)"></i>Keluar</span></div></div>
+  <h2>Pengeluaran per kategori</h2><p class="meta" style="margin:-6px 2px 10px">Ketuk grafik untuk perbesar, ketuk kategori untuk lihat rinciannya.</p>
+  <div class="card">${kat.length ? `<button class="donut" data-big="donut" aria-label="Perbesar grafik pengeluaran">${donutSvg(kat, o.keluar)}</button><div class="leg" style="padding:8px 0 14px">${legend(kat, o.keluar, true, 'Pengeluaran')}</div>` : '<div class="empty">Belum ada pengeluaran di bulan ini.</div>'}</div>
+  <h2>6 bulan terakhir</h2><p class="meta" style="margin:-6px 2px 10px">Ketuk grafik untuk lihat angkanya.</p>
+  <div class="card"><button class="barsbtn" data-big="bars" aria-label="Perbesar grafik 6 bulan"><div class="bars">${months.map(x => `<div class="bar ${x.m === k ? 'cur' : ''}"><div class="pair"><span style="height:${(x.masuk / max * 100).toFixed(1)}%;background:var(--in)" title="Masuk ${rp(x.masuk)}"></span><span style="height:${(x.keluar / max * 100).toFixed(1)}%;background:var(--out)" title="Keluar ${rp(x.keluar)}"></span></div><small>${BLN[+x.m.slice(5) - 1].slice(0, 3)}</small></div>`).join('')}</div></button><div class="key"><span><i style="background:var(--in)"></i>Masuk</span><span><i style="background:var(--out)"></i>Keluar</span></div></div>
   <h2>Sumber pemasukan</h2>
   <div class="card"><div class="leg" style="padding:14px 0">${src.length ? legend(src, o.masuk, false, 'Pemasukan') : '<div class="empty">Belum ada pemasukan di bulan ini.</div>'}</div></div>
   <h2>Top up e-wallet</h2>
@@ -421,6 +425,49 @@ function saveCatat() {
   flush();
 }
 
+/* ---------- grafik besar ---------- */
+const jt = v => (v / 1e6).toLocaleString('id-ID', {maximumFractionDigits: 1});
+const pctTxt = p => (p * 100).toLocaleString('id-ID', {maximumFractionDigits: p < 0.1 ? 1 : 0}) + '%';
+function bigDonutSvg(items, total, W) {
+  const R = Math.max(48, Math.min(64, W * 0.16)), SW = 24, cx = W / 2, rOut = R + SW / 2;
+  let acc = 0; const segs = [], lab = [];
+  items.forEach((it, i) => {
+    const a0 = acc / total * 2 * Math.PI - Math.PI / 2; acc += it.v; const a1 = acc / total * 2 * Math.PI - Math.PI / 2;
+    segs.push({a0, a1, i}); const p = it.v / total;
+    if (p >= 0.015) lab.push({k: it.k, p, a: (a0 + a1) / 2, i, side: Math.cos((a0 + a1) / 2) >= 0 ? 1 : -1});
+  });
+  const GAP = 32, nMax = Math.max(lab.filter(l => l.side > 0).length, lab.filter(l => l.side < 0).length);
+  const H = Math.max(rOut * 2 + 90, nMax * GAP + 30), cy = H / 2;
+  [1, -1].forEach(sd => {
+    const L = lab.filter(l => l.side === sd).map(l => (l.ty = cy + (rOut + 16) * Math.sin(l.a), l)).sort((a, b) => a.ty - b.ty);
+    let prev = -1e9; L.forEach(l => { l.y = Math.max(l.ty, prev + GAP); prev = l.y; });
+    let next = H - 14 + GAP; for (let j = L.length - 1; j >= 0; j--) { L[j].y = Math.min(L[j].y, next - GAP); next = L[j].y; }
+    prev = -1e9; L.forEach(l => { l.y = Math.max(l.y, 16, prev + GAP); prev = l.y; });
+  });
+  const pt = (r, a) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+  const arcs = segs.map(sg => { const g = sg.a1 - sg.a0 > 0.04 ? 0.012 : 0; const a0 = sg.a0 + g, a1 = sg.a1 - g; if (a1 - a0 >= 2 * Math.PI - 0.001) return `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${PAL[sg.i % PAL.length]}" stroke-width="${SW}"/>`; const [x0, y0] = pt(R, a0), [x1, y1] = pt(R, a1); return `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)}A${R} ${R} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" fill="none" stroke="${PAL[sg.i % PAL.length]}" stroke-width="${SW}"/>`; }).join('');
+  const room = W / 2 - (rOut + 30) - 6, maxCh = Math.max(6, Math.floor(room / 6.3));
+  const short = k => k.length <= maxCh ? k : (k.split(' ')[0].length <= maxCh ? k.split(' ')[0] : k.slice(0, maxCh - 1) + '…');
+  const lines = lab.map(l => { const [x1, y1] = pt(rOut + 2, l.a), x2 = cx + (rOut + 14) * Math.cos(l.a), xL = cx + l.side * (rOut + 30), col = PAL[l.i % PAL.length], tx = xL + l.side * 5, an = l.side > 0 ? 'start' : 'end';
+    return `<polyline points="${x1.toFixed(1)},${y1.toFixed(1)} ${x2.toFixed(1)},${l.y.toFixed(1)} ${xL.toFixed(1)},${l.y.toFixed(1)}" fill="none" stroke="${col}" stroke-width="1.4"/><circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="2.2" fill="${col}"/><text x="${tx.toFixed(1)}" y="${(l.y - 2).toFixed(1)}" text-anchor="${an}" font-size="13" font-weight="700" fill="var(--ink)">${pctTxt(l.p)}</text><text x="${tx.toFixed(1)}" y="${(l.y + 12).toFixed(1)}" text-anchor="${an}" font-size="11" fill="var(--mut)">${esc(short(l.k))}</text>`; }).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Porsi pengeluaran per kategori">${arcs}${lines}<text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="11" fill="var(--mut)">Pengeluaran</text><text x="${cx}" y="${cy + 14}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">${esc(rpS(total))}</text></svg>`;
+}
+function openBig(kind) {
+  const k = S.bulan, o = sums(k);
+  if (kind === 'donut') {
+    const kat = Object.entries(o.kat).map(([k, v]) => ({k, v})).sort((a, b) => b.v - a.v);
+    openSheet(`<div class="sheethead"><h3>Porsi pengeluaran</h3><button type="button" class="iconbtn" data-close aria-label="Tutup">${ic('x')}</button></div><p class="meta" style="margin:0 0 6px">${ymLabel(k)} · total ${rp(o.keluar)}</p><div id="bigfig"></div><div class="leg" style="padding:6px 0 4px">${legend(kat, o.keluar, true, 'Pengeluaran')}</div>`);
+    const f = $('#bigfig'); f.innerHTML = bigDonutSvg(kat, o.keluar, Math.max(300, Math.min(520, f.clientWidth || 340)));
+    return;
+  }
+  const months = [5, 4, 3, 2, 1, 0].map(d => shiftYm(k, -d)).map(m => ({m, ...sums(m)}));
+  const max = Math.max(1, ...months.map(x => Math.max(x.masuk, x.keluar)));
+  openSheet(`<div class="sheethead"><h3>6 bulan terakhir</h3><button type="button" class="iconbtn" data-close aria-label="Tutup">${ic('x')}</button></div><p class="meta" style="margin:0">Angka di atas batang dalam juta rupiah</p>
+    <div class="bars" style="height:280px;padding-top:26px">${months.map(x => `<div class="bar ${x.m === k ? 'cur' : ''}"><div class="pair">${[['masuk', 'var(--in)'], ['keluar', 'var(--out)']].map(([f, c]) => `<span style="height:${(x[f] / max * 100).toFixed(1)}%;background:${c};position:relative;max-width:22px"><em style="position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-style:normal;font-size:10.5px;font-weight:600;color:var(--mut);padding-bottom:3px;white-space:nowrap">${x[f] ? jt(x[f]) : ''}</em></span>`).join('')}</div><small>${BLN[+x.m.slice(5) - 1].slice(0, 3)}</small></div>`).join('')}</div>
+    <div class="key"><span><i style="background:var(--in)"></i>Masuk</span><span><i style="background:var(--out)"></i>Keluar</span></div>
+    <table class="bt"><thead><tr><th>Bulan</th><th>Masuk</th><th>Keluar</th><th>Sisa</th></tr></thead><tbody>${months.slice().reverse().map(x => `<tr><td>${ymLabel(x.m)}</td><td style="color:var(--in)">${rpS(x.masuk)}</td><td style="color:var(--out)">${rpS(x.keluar)}</td><td style="font-weight:600">${rpS(x.masuk - x.keluar)}</td></tr>`).join('')}</tbody></table>`);
+}
+
 /* ---------- rincian kategori ---------- */
 function openKat(k, jenis) {
   const list = sorted(allTrx().filter(t => ym(t.tanggal) === S.bulan && t.kategori === k && t.jenis === jenis));
@@ -473,6 +520,7 @@ document.addEventListener('click', e => {
   if (d.month) { S.bulan = shiftYm(S.bulan, +d.month); render(); return; }
   if (d.filter) { S.filter = d.filter; render(); return; }
   if (d.jenis) { readForm(); if (F.jenis !== d.jenis) { F.jenis = d.jenis; F.kategori = ''; } drawCatat(); return; }
+  if (d.big) return openBig(d.big);
   if (d.katlist) return openKat(d.katlist, d.kj);
   if (d.kat) { readForm(); F.kategori = d.kat; drawCatat(); return; }
   if (d.metode) { readForm(); F.metode = F.metode === d.metode ? '' : d.metode; drawCatat(); return; }
