@@ -213,20 +213,21 @@ function investasi_() {
   const last = lastDataRow_(sh);
   if (last < 2) return [];
   const tz = ss_().getSpreadsheetTimeZone();
-  return sh.getRange(2, 1, last - 1, 12).getValues()
+  return sh.getRange(2, 1, last - 1, 13).getValues()
     .filter(r => r[0] && r[1])
     .map(r => ({
       id: String(r[0]), jenis: String(r[1]), aplikasi: String(r[2] || ''), kode: String(r[3] || ''),
       jumlah: Number(r[4]) || 0, modal: Number(r[5]) || 0, manual: Number(r[6]) || 0, pemilik: String(r[7] || ''),
       diperbarui: r[8] instanceof Date ? Utilities.formatDate(r[8], tz, 'yyyy-MM-dd') : '',
       harga: typeof r[9] === 'number' ? r[9] : null,
-      nilai: typeof r[10] === 'number' ? r[10] : null
+      nilai: typeof r[10] === 'number' ? r[10] : null,
+      produk: String(r[12] || '')
     }));
 }
 
 function invSave_(it) {
   if (!it || !it.id) return { ok: false, error: 'ID kosong' };
-  if (['Emas', 'Saham', 'Reksadana'].indexOf(it.jenis) < 0) throw new Error('Jenis investasi tidak valid');
+  if (['Emas', 'Saham', 'Reksadana', 'Obligasi'].indexOf(it.jenis) < 0) throw new Error('Jenis investasi tidak valid');
   const kode = String(it.kode || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   if (it.jenis === 'Saham' && !/^[A-Z]{4}$/.test(kode)) throw new Error('Kode saham harus 4 huruf, misalnya BBCA');
   const jumlah = Number(it.jumlah) || 0, modal = Number(it.modal) || 0, manual = Number(it.manual) || 0, acuanBaru = Number(it.acuanBaru) || 0;
@@ -244,7 +245,9 @@ function invSave_(it) {
     }
     if (!row) row = Math.max(last, 1) + 1;
     let faktor = sh.getRange(row, 12).getValue();
-    let g = it.jenis === 'Reksadana' ? manual : (sh.getRange(row, 7).getValue() || '');
+    const manualJenis = it.jenis === 'Reksadana' || it.jenis === 'Obligasi';
+    const produk = manualJenis ? String(it.produk || '').slice(0, 40) : '';
+    let g = manualJenis ? manual : (sh.getRange(row, 7).getValue() || '');
     if (it.jenis === 'Emas') {
       if (acuanBaru > 0) {
         const live = sh.getRange('O1').getValue();
@@ -263,7 +266,7 @@ function invSave_(it) {
         ? ['=O$1*L' + row, '=E' + row + '*J' + row]
         : ['', '=G' + row];
     sh.getRange(row, 10, 1, 2).setFormulas([f]);
-    sh.getRange(row, 12).setValue(faktor);
+    sh.getRange(row, 12, 1, 2).setValues([[faktor, produk]]);
     return { ok: true };
   } finally {
     lock.releaseLock();
@@ -280,7 +283,7 @@ function invDelete_(id) {
     if (last < 2) return { ok: false, error: 'Aset tidak ditemukan' };
     const ids = sh.getRange(2, 1, last - 1, 1).getValues();
     for (let i = 0; i < ids.length; i++) {
-      if (String(ids[i][0]) === String(id)) { sh.getRange(i + 2, 1, 1, 12).clearContent(); return { ok: true }; }
+      if (String(ids[i][0]) === String(id)) { sh.getRange(i + 2, 1, 1, 13).clearContent(); return { ok: true }; }
     }
     return { ok: false, error: 'Aset tidak ditemukan' };
   } finally {
