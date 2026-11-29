@@ -48,6 +48,8 @@ function handle_(p) {
         return json_({ ok: true, kategori: kategori_(), transaksi: transaksi_() });
       case 'add':
         return json_(tambah_(p.items || [p.item]));
+      case 'update':
+        return json_(ubah_(p.item));
       case 'delete':
         return json_(hapus_(p.id));
       default:
@@ -142,6 +144,36 @@ function tambah_(items) {
       sh.getRange(start, 8, baru.length, 2).setValues(baru.map(r => r.slice(7, 9)));
     }
     return { ok: true, ditambah: baru.length };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function cekItem_(it) {
+  if (['Pemasukan', 'Pengeluaran', 'Transfer'].indexOf(it.jenis) < 0) throw new Error('Jenis tidak valid');
+  if (!(Number(it.jumlah) > 0)) throw new Error('Jumlah harus lebih dari 0');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(it.tanggal))) throw new Error('Tanggal tidak valid');
+  const tgl = Utilities.parseDate(String(it.tanggal), ss_().getSpreadsheetTimeZone(), 'yyyy-MM-dd');
+  return [tgl, it.jenis, String(it.kategori || ''), String(it.keterangan || '').slice(0, 200), Number(it.jumlah), String(it.metode || '')];
+}
+
+function ubah_(it) {
+  if (!it || !it.id) return { ok: false, error: 'ID kosong' };
+  const baris = cekItem_(it);
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const sh = ss_().getSheetByName(SHEET_TRANSAKSI);
+    const last = lastDataRow_(sh);
+    if (last < 2) return { ok: false, error: 'Transaksi tidak ditemukan' };
+    const ids = sh.getRange(2, 9, last - 1, 1).getValues();
+    for (let i = 0; i < ids.length; i++) {
+      if (String(ids[i][0]) === String(it.id)) {
+        sh.getRange(i + 2, 1, 1, 6).setValues([baris]);
+        return { ok: true };
+      }
+    }
+    return { ok: false, error: 'Transaksi tidak ditemukan' };
   } finally {
     lock.releaseLock();
   }
