@@ -202,7 +202,7 @@ const LS = {
 const S = {
   pin: LS.get('pin', ''), oleh: LS.get('oleh', ''),
   kategori: LS.get('kategori', []), trx: LS.get('trx', []), inv: LS.get('inv', []), invOwner: 'Semua', antrian: LS.get('antrian', []),
-  tab: 'beranda', bulan: ym(today()), filter: 'Semua', q: '', sync: 'idle', lastSync: LS.get('lastSync', 0)
+  tab: 'beranda', bulan: ym(today()), rbulan: ym(today()), filter: 'Semua', q: '', sync: 'idle', lastSync: LS.get('lastSync', 0)
 };
 
 /* ---------- data contoh untuk pratinjau ---------- */
@@ -374,12 +374,15 @@ function dayTot(ts) {
 function vRiwayat() {
   const q = S.q.trim().toLowerCase();
   const map = {Semua: null, Keluar: 'Pengeluaran', Masuk: 'Pemasukan', Transfer: 'Transfer'};
-  const list = sorted(allTrx()).filter(t => (!map[S.filter] || t.jenis === map[S.filter]) && (!q || (t.keterangan + ' ' + t.kategori + ' ' + t.oleh + ' ' + t.metode).toLowerCase().includes(q)));
+  const list = sorted(allTrx()).filter(t => (q || ym(t.tanggal) === S.rbulan) && (!map[S.filter] || t.jenis === map[S.filter]) && (!q || (t.keterangan + ' ' + t.kategori + ' ' + t.oleh + ' ' + t.metode).toLowerCase().includes(q)));
   const groups = {}; list.forEach(t => (groups[t.tanggal] = groups[t.tanggal] || []).push(t));
-  return `<div class="top"><div><div class="sub">${list.length} transaksi</div><h1>Riwayat</h1></div></div>
+  const tin = list.filter(t => t.jenis === 'Pemasukan').reduce((a, t) => a + t.jumlah, 0), tout = list.filter(t => t.jenis === 'Pengeluaran').reduce((a, t) => a + t.jumlah, 0);
+  return `<div class="top"><div><div class="sub">${list.length} transaksi${q ? ' · semua bulan' : ''}</div><h1>Riwayat</h1></div></div>
+  ${q ? '' : `<div class="monthbar" style="margin-bottom:10px"><button class="iconbtn" data-rmonth="-1" aria-label="Bulan sebelumnya">${ic('chevron-left')}</button><b>${ymLabel(S.rbulan)}</b><button class="iconbtn" data-rmonth="1" aria-label="Bulan berikutnya">${ic('chevron-right')}</button></div>`}
   <div class="search">${ic('search')}<input id="q" type="search" placeholder="Cari bensin, daycare, GoPay…" value="${esc(S.q)}" autocomplete="off"></div>
   <div class="chips">${Object.keys(map).map(f => `<button class="chip ${S.filter === f ? 'on' : ''}" data-filter="${f}">${f}</button>`).join('')}</div>
-  ${Object.keys(groups).length ? Object.entries(groups).slice(0, 60).map(([d, ts]) => `<div class="dayh"><span>${dayLabel(d)}</span>${dayTot(ts)}</div><div class="card">${ts.map(t => rowHtml(t, false)).join('')}</div>`).join('') : '<div class="empty">Tidak ada transaksi yang cocok.</div>'}`;
+  ${q ? '<p class="meta" style="margin:0 4px 4px">Hasil pencarian dari semua bulan.</p>' : (tin || tout ? `<p class="meta" style="margin:0 4px 4px;display:flex;gap:14px;flex-wrap:wrap">${tin ? `<span>Masuk <b class="dt in">${rp(tin)}</b></span>` : ''}${tout ? `<span>Keluar <b class="dt out">${rp(tout)}</b></span>` : ''}</p>` : '')}
+  ${Object.keys(groups).length ? Object.entries(groups).slice(0, 90).map(([d, ts]) => `<div class="dayh"><span>${dayLabel(d)}</span>${dayTot(ts)}</div><div class="card">${ts.map(t => rowHtml(t, false)).join('')}</div>`).join('') : `<div class="empty">${q ? 'Tidak ada transaksi yang cocok.' : 'Belum ada transaksi di ' + ymLabel(S.rbulan) + '.'}</div>`}`;
 }
 
 function vAtur() {
@@ -667,6 +670,7 @@ document.addEventListener('click', e => {
   if (d.go) { S.tab = d.go; render(); scrollTo(0, 0); return; }
   if (el.id === 'fab') return openCatat();
   if (d.quick) return openCatat(d.quick);
+  if (d.rmonth) { S.rbulan = shiftYm(S.rbulan, +d.rmonth); render(); scrollTo(0, 0); return; }
   if (d.month) { S.bulan = shiftYm(S.bulan, +d.month); render(); return; }
   if (d.filter) { S.filter = d.filter; render(); return; }
   if (d.jenis) { readForm(); if (F.jenis !== d.jenis) { F.jenis = d.jenis; F.kategori = ''; } drawCatat(); return; }
