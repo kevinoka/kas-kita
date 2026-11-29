@@ -141,13 +141,24 @@ button.donut{width:100%}button.donut:active,button.barsbtn:active{opacity:.7}but
 .pin:focus{border-color:var(--brand2)}
 .meta{font-size:13px;color:var(--mut)}
 .spin .ic{animation:rot 1s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
+.invcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin-top:12px}
+.invcard .b{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:light-dark(#FFF4DB,#2A2210);color:var(--warn);flex:none}
+.invcard b{display:block;font-size:17px;font-weight:700;white-space:nowrap}.invcard small{font-size:12.5px;color:var(--mut)}
+.alloc{display:flex;height:10px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.2);margin-top:12px}.alloc span{display:block;height:100%}
+.akey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;margin-top:8px;opacity:.92}.akey i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+.tag{font-size:11px;font-weight:600;padding:1px 7px;border-radius:7px;background:var(--bg);color:var(--mut);margin-left:6px;vertical-align:1px}
+.gain{display:block;font-size:12px;font-weight:600}.gain.up{color:var(--in)}.gain.dn{color:var(--out)}
+.secth{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:700;margin:18px 4px 8px}.secth span:last-child{font-variant-numeric:tabular-nums}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.field label{font-size:12px;color:var(--mut);white-space:nowrap}
+.note{font-size:12.5px;color:var(--mut);margin:8px 2px 0;line-height:1.45}
 .detail dl{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;margin:14px 0 0;font-size:15px}
 .detail dt{color:var(--mut)}.detail dd{margin:0;text-align:right;font-weight:500}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-home" viewBox="0 0 24 24"><path d="M5 12l-2 0l9 -9l9 9l-2 0" /> <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" /> <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" /></symbol><symbol id="i-chart-pie" viewBox="0 0 24 24"><path d="M10 3.2a9 9 0 1 0 10.8 10.8a1 1 0 0 0 -1 -1h-6.8a2 2 0 0 1 -2 -2v-7a.9 .9 0 0 0 -1 -.8" /> <path d="M15 3.5a9 9 0 0 1 5.5 5.5h-4.5a1 1 0 0 1 -1 -1v-4.5" /></symbol><symbol id="i-list-details" viewBox="0 0 24 24"><path d="M13 5h8" /> <path d="M13 9h5" /> <path d="M13 15h8" /> <path d="M13 19h5" /> <path d="M3 4m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z" /> <path d="M3 14m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5l0 14" /> <path d="M5 12l14 0" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6l-12 12" /> <path d="M6 6l12 12" /></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 6l-6 6l6 6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 6l6 6l-6 6" /></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z" /> <path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7l16 0" /> <path d="M10 11l0 6" /> <path d="M14 11l0 6" /> <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" /> <path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" /></symbol><symbol id="i-tools-kitchen-2" viewBox="0 0 24 24"><path d="M19 3v12h-5c-.023 -3.681 .184 -7.406 5 -12zm0 12v6h-1v-3m-10 -14v17m-3 -17v3a3 3 0 1 0 6 0v-3" /></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="M7 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M17 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5" /></symbol><symbol id="i-gas-station" viewBox="0 0 24 24"><path d="M14 11h1a2 2 0 0 1 2 2v3a1.5 1.5 0 0 0 3 0v-7l-3 -3" /> <path d="M4 20v-14a2 2 0 0 1 2 -2h6a2 2 0 0 1 2 2v14" /> <path d="M3 20l12 0" /> <path d="M18 7v1a1 1 0 0 0 1 1h1" /> <path d="M4 11l10 0" /></symbol><symbol id="i-shopping-cart" viewBox="0 0 24 24"><path d="M6 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M17 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M17 17h-11v-14h-2" /> <path d="M6 5l14 1l-1 7h-13" /></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11" /></symbol><symbol id="i-credit-card" viewBox="0 0 24 24"><path d="M3 5m0 3a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z" /> <path d="M3 10l18 0" /> <path d="M7 15l.01 0" /> <path d="M11 15l2 0" /></symbol><symbol id="i-first-aid-kit" viewBox="0 0 24 24"><path d="M8 8v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2" /> <path d="M4 8m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" /> <path d="M10 14h4" /> <path d="M12 12v4" /></symbol><symbol id="i-movie" viewBox="0 0 24 24"><path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" /> <path d="M8 4l0 16" /> <path d="M16 4l0 16" /> <path d="M4 8l4 0" /> <path d="M4 16l4 0" /> <path d="M4 12l16 0" /> <path d="M16 8l4 0" /> <path d="M16 16l4 0" /></symbol><symbol id="i-school" viewBox="0 0 24 24"><path d="M22 9l-10 -4l-10 4l10 4l10 -4v6" /> <path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4" /></symbol><symbol id="i-heart-handshake" viewBox="0 0 24 24"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572" /> <path d="M12 6l-3.293 3.293a1 1 0 0 0 0 1.414l.543 .543c.69 .69 1.81 .69 2.5 0l1 -1a3.182 3.182 0 0 1 4.5 0l2.25 2.25" /> <path d="M12.5 15.5l2 2" /> <path d="M15 13l2 2" /></symbol><symbol id="i-dots" viewBox="0 0 24 24"><path d="M5 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M19 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /></symbol><symbol id="i-baby-carriage" viewBox="0 0 24 24"><path d="M8 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M18 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M2 5h2.5l1.632 4.897a6 6 0 0 0 5.693 4.103h2.675a5.5 5.5 0 0 0 0 -11h-.5v6" /> <path d="M6 9h14" /> <path d="M9 17l1 -3" /> <path d="M16 14l1 3" /></symbol><symbol id="i-home-2" viewBox="0 0 24 24"><path d="M5 12l-2 0l9 -9l9 9l-2 0" /> <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" /> <path d="M10 12h4v4h-4z" /></symbol><symbol id="i-device-laptop" viewBox="0 0 24 24"><path d="M3 19l18 0" /> <path d="M5 6m0 1a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1z" /></symbol><symbol id="i-pig-money" viewBox="0 0 24 24"><path d="M15 11v.01" /> <path d="M5.173 8.378a3 3 0 1 1 4.656 -1.377" /> <path d="M16 4v3.803a6.019 6.019 0 0 1 2.658 3.197h1.341a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-1.342c-.336 .95 -.907 1.8 -1.658 2.473v2.027a1.5 1.5 0 0 1 -3 0v-.583a6.04 6.04 0 0 1 -1 .083h-4a6.04 6.04 0 0 1 -1 -.083v.583a1.5 1.5 0 0 1 -3 0v-2l0 -.027a6 6 0 0 1 4 -10.473h2.5l4.5 -3h0z" /></symbol><symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M3 7m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z" /> <path d="M8 7v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2" /> <path d="M12 12l0 .01" /> <path d="M3 13a20 20 0 0 0 18 0" /></symbol><symbol id="i-gift" viewBox="0 0 24 24"><path d="M3 8m0 1a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1z" /> <path d="M12 8l0 13" /> <path d="M19 12v7a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-7" /> <path d="M7.5 8a2.5 2.5 0 0 1 0 -5a4.8 8 0 0 1 4.5 5a4.8 8 0 0 1 4.5 -5a2.5 2.5 0 0 1 0 5" /></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="M7 8l-4 4l4 4" /> <path d="M17 8l4 4l-4 4" /> <path d="M14 4l-4 16" /></symbol><symbol id="i-trending-up" viewBox="0 0 24 24"><path d="M3 17l6 -6l4 4l8 -8" /> <path d="M14 7l7 0l0 7" /></symbol><symbol id="i-key" viewBox="0 0 24 24"><path d="M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0z" /> <path d="M15 9h.01" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /> <path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /> <path d="M21 21v-2a4 4 0 0 0 -3 -3.85" /></symbol><symbol id="i-receipt-2" viewBox="0 0 24 24"><path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2" /> <path d="M14 8h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5m2 0v1.5m0 -9v1.5" /></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M17 8v-3a1 1 0 0 0 -1 -1h-10a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1 -1 1h-12a2 2 0 0 1 -2 -2v-12" /> <path d="M20 12v4h-4a2 2 0 0 1 0 -4h4" /></symbol><symbol id="i-arrows-exchange" viewBox="0 0 24 24"><path d="M7 10h14l-4 -4" /> <path d="M17 14h-14l4 4" /></symbol><symbol id="i-cloud-off" viewBox="0 0 24 24"><path d="M9.58 5.548c.24 -.11 .492 -.207 .752 -.286c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.913 0 3.464 1.56 3.464 3.486c0 .957 -.383 1.824 -1.003 2.454m-2.997 1.033h-11.343c-2.572 -.004 -4.657 -2.011 -4.657 -4.487c0 -2.475 2.085 -4.482 4.657 -4.482c.13 -.582 .37 -1.128 .7 -1.62" /> <path d="M3 3l18 18" /></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4" /> <path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5l10 -10" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /> <path d="M21 21l-6 -6" /></symbol><symbol id="i-logout" viewBox="0 0 24 24"><path d="M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2" /> <path d="M9 12h12l-3 -3" /> <path d="M18 15l3 -3" /></symbol><symbol id="i-external-link" viewBox="0 0 24 24"><path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6" /> <path d="M11 13l9 -9" /> <path d="M15 4h5v5" /></symbol><symbol id="i-clock" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /> <path d="M12 7v5l3 3" /></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" /> <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /></symbol><symbol id="i-arrow-down-left" viewBox="0 0 24 24"><path d="M17 7l-10 10" /> <path d="M16 17l-9 0l0 -9" /></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M17 7l-10 10" /> <path d="M8 7l9 0l0 9" /></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z" /> <path d="M16 3v4" /> <path d="M8 3v4" /> <path d="M4 11h16" /> <path d="M11 15h1" /> <path d="M12 15v3" /></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1" /> <path d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z" /> <path d="M16 5l3 3" /></symbol></svg>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-home" viewBox="0 0 24 24"><path d="M5 12l-2 0l9 -9l9 9l-2 0" /> <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" /> <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" /></symbol><symbol id="i-chart-pie" viewBox="0 0 24 24"><path d="M10 3.2a9 9 0 1 0 10.8 10.8a1 1 0 0 0 -1 -1h-6.8a2 2 0 0 1 -2 -2v-7a.9 .9 0 0 0 -1 -.8" /> <path d="M15 3.5a9 9 0 0 1 5.5 5.5h-4.5a1 1 0 0 1 -1 -1v-4.5" /></symbol><symbol id="i-list-details" viewBox="0 0 24 24"><path d="M13 5h8" /> <path d="M13 9h5" /> <path d="M13 15h8" /> <path d="M13 19h5" /> <path d="M3 4m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z" /> <path d="M3 14m0 1a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5l0 14" /> <path d="M5 12l14 0" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6l-12 12" /> <path d="M6 6l12 12" /></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 6l-6 6l6 6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 6l6 6l-6 6" /></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z" /> <path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7l16 0" /> <path d="M10 11l0 6" /> <path d="M14 11l0 6" /> <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" /> <path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" /></symbol><symbol id="i-tools-kitchen-2" viewBox="0 0 24 24"><path d="M19 3v12h-5c-.023 -3.681 .184 -7.406 5 -12zm0 12v6h-1v-3m-10 -14v17m-3 -17v3a3 3 0 1 0 6 0v-3" /></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="M7 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M17 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5" /></symbol><symbol id="i-gas-station" viewBox="0 0 24 24"><path d="M14 11h1a2 2 0 0 1 2 2v3a1.5 1.5 0 0 0 3 0v-7l-3 -3" /> <path d="M4 20v-14a2 2 0 0 1 2 -2h6a2 2 0 0 1 2 2v14" /> <path d="M3 20l12 0" /> <path d="M18 7v1a1 1 0 0 0 1 1h1" /> <path d="M4 11l10 0" /></symbol><symbol id="i-shopping-cart" viewBox="0 0 24 24"><path d="M6 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M17 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M17 17h-11v-14h-2" /> <path d="M6 5l14 1l-1 7h-13" /></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11" /></symbol><symbol id="i-credit-card" viewBox="0 0 24 24"><path d="M3 5m0 3a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z" /> <path d="M3 10l18 0" /> <path d="M7 15l.01 0" /> <path d="M11 15l2 0" /></symbol><symbol id="i-first-aid-kit" viewBox="0 0 24 24"><path d="M8 8v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2" /> <path d="M4 8m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" /> <path d="M10 14h4" /> <path d="M12 12v4" /></symbol><symbol id="i-movie" viewBox="0 0 24 24"><path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" /> <path d="M8 4l0 16" /> <path d="M16 4l0 16" /> <path d="M4 8l4 0" /> <path d="M4 16l4 0" /> <path d="M4 12l16 0" /> <path d="M16 8l4 0" /> <path d="M16 16l4 0" /></symbol><symbol id="i-school" viewBox="0 0 24 24"><path d="M22 9l-10 -4l-10 4l10 4l10 -4v6" /> <path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4" /></symbol><symbol id="i-heart-handshake" viewBox="0 0 24 24"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572" /> <path d="M12 6l-3.293 3.293a1 1 0 0 0 0 1.414l.543 .543c.69 .69 1.81 .69 2.5 0l1 -1a3.182 3.182 0 0 1 4.5 0l2.25 2.25" /> <path d="M12.5 15.5l2 2" /> <path d="M15 13l2 2" /></symbol><symbol id="i-dots" viewBox="0 0 24 24"><path d="M5 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M19 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /></symbol><symbol id="i-baby-carriage" viewBox="0 0 24 24"><path d="M8 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M18 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M2 5h2.5l1.632 4.897a6 6 0 0 0 5.693 4.103h2.675a5.5 5.5 0 0 0 0 -11h-.5v6" /> <path d="M6 9h14" /> <path d="M9 17l1 -3" /> <path d="M16 14l1 3" /></symbol><symbol id="i-home-2" viewBox="0 0 24 24"><path d="M5 12l-2 0l9 -9l9 9l-2 0" /> <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" /> <path d="M10 12h4v4h-4z" /></symbol><symbol id="i-device-laptop" viewBox="0 0 24 24"><path d="M3 19l18 0" /> <path d="M5 6m0 1a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1z" /></symbol><symbol id="i-pig-money" viewBox="0 0 24 24"><path d="M15 11v.01" /> <path d="M5.173 8.378a3 3 0 1 1 4.656 -1.377" /> <path d="M16 4v3.803a6.019 6.019 0 0 1 2.658 3.197h1.341a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-1.342c-.336 .95 -.907 1.8 -1.658 2.473v2.027a1.5 1.5 0 0 1 -3 0v-.583a6.04 6.04 0 0 1 -1 .083h-4a6.04 6.04 0 0 1 -1 -.083v.583a1.5 1.5 0 0 1 -3 0v-2l0 -.027a6 6 0 0 1 4 -10.473h2.5l4.5 -3h0z" /></symbol><symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M3 7m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z" /> <path d="M8 7v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2" /> <path d="M12 12l0 .01" /> <path d="M3 13a20 20 0 0 0 18 0" /></symbol><symbol id="i-gift" viewBox="0 0 24 24"><path d="M3 8m0 1a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1z" /> <path d="M12 8l0 13" /> <path d="M19 12v7a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-7" /> <path d="M7.5 8a2.5 2.5 0 0 1 0 -5a4.8 8 0 0 1 4.5 5a4.8 8 0 0 1 4.5 -5a2.5 2.5 0 0 1 0 5" /></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="M7 8l-4 4l4 4" /> <path d="M17 8l4 4l-4 4" /> <path d="M14 4l-4 16" /></symbol><symbol id="i-trending-up" viewBox="0 0 24 24"><path d="M3 17l6 -6l4 4l8 -8" /> <path d="M14 7l7 0l0 7" /></symbol><symbol id="i-key" viewBox="0 0 24 24"><path d="M16.555 3.843l3.602 3.602a2.877 2.877 0 0 1 0 4.069l-2.643 2.643a2.877 2.877 0 0 1 -4.069 0l-.301 -.301l-6.558 6.558a2 2 0 0 1 -1.239 .578l-.175 .008h-1.172a1 1 0 0 1 -.993 -.883l-.007 -.117v-1.172a2 2 0 0 1 .467 -1.284l.119 -.13l.414 -.414h2v-2h2v-2l2.144 -2.144l-.301 -.301a2.877 2.877 0 0 1 0 -4.069l2.643 -2.643a2.877 2.877 0 0 1 4.069 0z" /> <path d="M15 9h.01" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /> <path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /> <path d="M21 21v-2a4 4 0 0 0 -3 -3.85" /></symbol><symbol id="i-receipt-2" viewBox="0 0 24 24"><path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2" /> <path d="M14 8h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5m2 0v1.5m0 -9v1.5" /></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M17 8v-3a1 1 0 0 0 -1 -1h-10a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1 -1 1h-12a2 2 0 0 1 -2 -2v-12" /> <path d="M20 12v4h-4a2 2 0 0 1 0 -4h4" /></symbol><symbol id="i-arrows-exchange" viewBox="0 0 24 24"><path d="M7 10h14l-4 -4" /> <path d="M17 14h-14l4 4" /></symbol><symbol id="i-cloud-off" viewBox="0 0 24 24"><path d="M9.58 5.548c.24 -.11 .492 -.207 .752 -.286c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.913 0 3.464 1.56 3.464 3.486c0 .957 -.383 1.824 -1.003 2.454m-2.997 1.033h-11.343c-2.572 -.004 -4.657 -2.011 -4.657 -4.487c0 -2.475 2.085 -4.482 4.657 -4.482c.13 -.582 .37 -1.128 .7 -1.62" /> <path d="M3 3l18 18" /></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4" /> <path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5l10 -10" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /> <path d="M21 21l-6 -6" /></symbol><symbol id="i-logout" viewBox="0 0 24 24"><path d="M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2" /> <path d="M9 12h12l-3 -3" /> <path d="M18 15l3 -3" /></symbol><symbol id="i-external-link" viewBox="0 0 24 24"><path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6" /> <path d="M11 13l9 -9" /> <path d="M15 4h5v5" /></symbol><symbol id="i-clock" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /> <path d="M12 7v5l3 3" /></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" /> <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /></symbol><symbol id="i-arrow-down-left" viewBox="0 0 24 24"><path d="M17 7l-10 10" /> <path d="M16 17l-9 0l0 -9" /></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M17 7l-10 10" /> <path d="M8 7l9 0l0 9" /></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z" /> <path d="M16 3v4" /> <path d="M8 3v4" /> <path d="M4 11h16" /> <path d="M11 15h1" /> <path d="M12 15v3" /></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1" /> <path d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z" /> <path d="M16 5l3 3" /></symbol><symbol id="i-coins" viewBox="0 0 24 24"><path d="M9 14c0 1.657 2.686 3 6 3s6 -1.343 6 -3s-2.686 -3 -6 -3s-6 1.343 -6 3z" /> <path d="M9 14v4c0 1.656 2.686 3 6 3s6 -1.344 6 -3v-4" /> <path d="M3 6c0 1.072 1.144 2.062 3 2.598s4.144 .536 6 0c1.856 -.536 3 -1.526 3 -2.598c0 -1.072 -1.144 -2.062 -3 -2.598s-4.144 -.536 -6 0c-1.856 .536 -3 1.526 -3 2.598z" /> <path d="M3 6v10c0 .888 .772 1.45 2 2" /> <path d="M3 11c0 .888 .772 1.45 2 2" /></symbol><symbol id="i-chart-line" viewBox="0 0 24 24"><path d="M4 19l16 0" /> <path d="M4 15l4 -6l4 2l4 -5l4 4" /></symbol><symbol id="i-plant-2" viewBox="0 0 24 24"><path d="M2 9a10 10 0 1 0 20 0" /> <path d="M12 19a10 10 0 0 1 10 -10" /> <path d="M2 9a10 10 0 0 1 10 10" /> <path d="M12 4a9.7 9.7 0 0 1 2.99 7.5" /> <path d="M9.01 11.5a9.7 9.7 0 0 1 2.99 -7.5" /></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M5 12l14 0" /> <path d="M5 12l6 6" /> <path d="M5 12l6 -6" /></symbol></svg>
 <div id="app"></div>
 <nav class="nav" id="nav" hidden>
   <button data-tab="beranda"><svg class="ic"><use href="#i-home"/></svg>Beranda</button>
@@ -190,13 +201,13 @@ const LS = {
 
 const S = {
   pin: LS.get('pin', ''), oleh: LS.get('oleh', ''),
-  kategori: LS.get('kategori', []), trx: LS.get('trx', []), antrian: LS.get('antrian', []),
+  kategori: LS.get('kategori', []), trx: LS.get('trx', []), inv: LS.get('inv', []), invOwner: 'Semua', antrian: LS.get('antrian', []),
   tab: 'beranda', bulan: ym(today()), filter: 'Semua', q: '', sync: 'idle', lastSync: LS.get('lastSync', 0)
 };
 
 /* ---------- data contoh untuk pratinjau ---------- */
 const demo = (() => {
-  const kat = [['Gaji','Pemasukan'],['Bonus','Pemasukan'],['Freelance','Pemasukan'],['Hasil Investasi','Pemasukan'],['Pemasukan Lain','Pemasukan'],['Sewa Properti','Pemasukan'],['Arisan','Pemasukan'],['Tunjangan','Pemasukan'],['Makan & Minum','Pengeluaran'],['Transportasi','Pengeluaran'],['Belanja Bulanan','Pengeluaran'],['Tagihan & Utilitas','Pengeluaran'],['Cicilan','Pengeluaran'],['Kesehatan','Pengeluaran'],['Hiburan','Pengeluaran'],['Pendidikan','Pengeluaran'],['Sedekah & Donasi','Pengeluaran'],['Pengeluaran Lain','Pengeluaran'],['Tempat Tinggal','Pengeluaran'],['Kebutuhan Anak','Pengeluaran'],['Langganan Digital','Pengeluaran'],['Arisan & Tabungan','Pengeluaran'],['Top Up E-wallet','Transfer']].map(([nama, jenis]) => ({nama, jenis}));
+  const kat = [['Gaji','Pemasukan'],['Bonus','Pemasukan'],['Freelance','Pemasukan'],['Hasil Investasi','Pemasukan'],['Pemasukan Lain','Pemasukan'],['Sewa Properti','Pemasukan'],['Arisan','Pemasukan'],['Tunjangan','Pemasukan'],['Makan & Minum','Pengeluaran'],['Transportasi','Pengeluaran'],['Belanja Bulanan','Pengeluaran'],['Tagihan & Utilitas','Pengeluaran'],['Cicilan','Pengeluaran'],['Kesehatan','Pengeluaran'],['Hiburan','Pengeluaran'],['Pendidikan','Pengeluaran'],['Sedekah & Donasi','Pengeluaran'],['Pengeluaran Lain','Pengeluaran'],['Tempat Tinggal','Pengeluaran'],['Kebutuhan Anak','Pengeluaran'],['Langganan Digital','Pengeluaran'],['Arisan & Tabungan','Pengeluaran'],['Top Up E-wallet','Transfer'],['Beli Investasi','Transfer'],['Jual Investasi','Transfer']].map(([nama, jenis]) => ({nama, jenis}));
   const tetap = [['25','Pemasukan','Gaji','Gaji Kevin',12300000],['01','Pemasukan','Gaji','Gaji Nanda (tanggal 1)',3682700],['01','Pemasukan','Sewa Properti','Biaya penyewaan rumah Depok',2800000],['15','Pemasukan','Tunjangan','Uang makan Nanda',700000],['28','Pemasukan','Tunjangan','Tunkin Nanda (bersih)',4286650],
     ['01','Pengeluaran','Cicilan','Cicilan rumah',5240000],['01','Pengeluaran','Kebutuhan Anak','Daycare Kai',2000000],['01','Pengeluaran','Tempat Tinggal','Biaya ngontrak rumah',2500000],['01','Pengeluaran','Kesehatan','Terapi Kai',2600000],['01','Pengeluaran','Cicilan','Cicilan iPhone',1430500],['01','Pengeluaran','Cicilan','Cicilan gym',766667],['01','Pengeluaran','Pendidikan','Ayoo Academy Kai',716500],['01','Pengeluaran','Tagihan & Utilitas','Biznet',416000],['01','Pengeluaran','Langganan Digital','Microsoft 365',144299],['01','Pengeluaran','Langganan Digital','Apple Music',24750],['01','Pengeluaran','Tagihan & Utilitas','Listrik',800000],['01','Pengeluaran','Tagihan & Utilitas','Pulsa (1)',95000],['01','Pengeluaran','Tagihan & Utilitas','Pulsa (2)',125000],['01','Pengeluaran','Transportasi','Bensin',600000],['01','Pengeluaran','Transportasi','Parkir UI',64000],['01','Pengeluaran','Kebutuhan Anak','Susu UHT Kai',236000],['01','Pengeluaran','Kebutuhan Anak','Susu formula Kai',560000],['01','Pengeluaran','Arisan & Tabungan','Iuran arisan',500000],['25','Pengeluaran','Arisan & Tabungan','Nabung rutin',1000000]];
   const t = [];
@@ -208,13 +219,24 @@ const demo = (() => {
   }
   t.push({tanggal: `${cur}-20`, jenis: 'Transfer', kategori: 'Top Up E-wallet', keterangan: 'Top up GoPay', jumlah: 300000, metode: 'GoPay', oleh: 'Nanda', id: 'tu1'});
   t.push({tanggal: `${cur}-21`, jenis: 'Pengeluaran', kategori: 'Makan & Minum', keterangan: 'GoFood makan siang', jumlah: 85000, metode: 'GoPay', oleh: 'Nanda', id: 'gf1'});
-  return {kat, t};
+  const inv = [
+    {id: 'i1', jenis: 'Emas', aplikasi: 'Jago (Treasury)', kode: '', jumlah: 15.2, modal: 23200000, manual: 2480000, pemilik: 'Kevin', diperbarui: '2026-11-20', harga: 1650000, nilai: null},
+    {id: 'i2', jenis: 'Emas', aplikasi: 'Pluang', kode: '', jumlah: 5.8, modal: 9080000, manual: 0, pemilik: 'Nanda', diperbarui: '2026-11-18', harga: 1650000, nilai: null},
+    {id: 'i3', jenis: 'Saham', aplikasi: 'Ajaib', kode: 'BBCA', jumlah: 20, modal: 18400000, manual: 0, pemilik: 'Kevin', diperbarui: '2026-11-10', harga: 9600, nilai: null},
+    {id: 'i4', jenis: 'Saham', aplikasi: 'Stockbit', kode: 'TLKM', jumlah: 40, modal: 10800000, manual: 0, pemilik: 'Kevin', diperbarui: '2026-11-10', harga: 2600, nilai: null},
+    {id: 'i5', jenis: 'Saham', aplikasi: 'IPOT', kode: 'BBRI', jumlah: 15, modal: 6300000, manual: 0, pemilik: 'Nanda', diperbarui: '2026-11-12', harga: 4450, nilai: null},
+    {id: 'i6', jenis: 'Reksadana', aplikasi: 'Bibit', kode: '', jumlah: 0, modal: 19100000, manual: 20300000, pemilik: 'Nanda', diperbarui: '2026-11-24', harga: null, nilai: null}
+  ];
+  return {kat, t, inv};
 })();
+const demoNilai = a => a.jenis === 'Saham' ? a.jumlah * 100 * a.harga : a.jenis === 'Emas' ? a.jumlah * a.harga : a.manual;
 
 async function demoApi(b) {
   await new Promise(r => setTimeout(r, 250));
   if (b.action === 'ping') return {ok: true};
-  if (b.action === 'data') return {ok: true, kategori: demo.kat, transaksi: demo.t.map((x, i) => ({...x, row: i + 2}))};
+  if (b.action === 'data') return {ok: true, kategori: demo.kat, transaksi: demo.t.map((x, i) => ({...x, row: i + 2})), investasi: demo.inv.map(a => ({...a, nilai: demoNilai(a)}))};
+  if (b.action === 'invSave') { const it = b.item; if (it.jenis === 'Saham' && !/^[A-Z]{4}$/.test(String(it.kode || '').toUpperCase())) return {ok: false, error: 'Kode saham harus 4 huruf, misalnya BBCA'}; let x = demo.inv.find(a => a.id === it.id); if (!x) { x = {id: it.id}; demo.inv.push(x); } Object.assign(x, {jenis: it.jenis, aplikasi: it.aplikasi, kode: String(it.kode || '').toUpperCase(), jumlah: +it.jumlah || 0, modal: +it.modal || 0, manual: it.jenis === 'Reksadana' ? +it.manual || 0 : (+it.acuanBaru || x.manual || 0), pemilik: it.pemilik, diperbarui: today(), harga: it.jenis === 'Saham' ? (x.harga || 5000) : it.jenis === 'Emas' ? (+it.acuanBaru || x.harga || 1650000) : null}); return {ok: true}; }
+  if (b.action === 'invDelete') { const i = demo.inv.findIndex(a => a.id === b.id); if (i < 0) return {ok: false, error: 'Aset tidak ditemukan'}; demo.inv.splice(i, 1); return {ok: true}; }
   if (b.action === 'add') { b.items.forEach(it => { if (!demo.t.some(x => x.id === it.id)) demo.t.push({...it}); }); return {ok: true}; }
   if (b.action === 'update') { const x = demo.t.find(x => x.id === b.item.id); if (!x) return {ok: false, error: 'Transaksi tidak ditemukan'}; Object.assign(x, b.item); return {ok: true}; }
   if (b.action === 'delete') { const i = demo.t.findIndex(x => x.id === b.id); if (i < 0) return {ok: false, error: 'Transaksi tidak ditemukan'}; demo.t.splice(i, 1); return {ok: true}; }
@@ -239,8 +261,8 @@ async function load() {
   try {
     const d = await api({action: 'data'});
     if (!d.ok) { if (d.error === 'PIN salah') return logout('PIN sudah berubah. Masuk lagi dengan PIN baru.'); throw new Error(d.error); }
-    S.kategori = d.kategori; S.trx = d.transaksi; S.lastSync = Date.now();
-    LS.set('kategori', S.kategori); LS.set('trx', S.trx); LS.set('lastSync', S.lastSync);
+    S.kategori = d.kategori; S.trx = d.transaksi; S.inv = d.investasi || []; S.lastSync = Date.now();
+    LS.set('kategori', S.kategori); LS.set('trx', S.trx); LS.set('inv', S.inv); LS.set('lastSync', S.lastSync);
     const ids = new Set(S.trx.map(t => t.id)); S.antrian = S.antrian.filter(t => !ids.has(t.id)); LS.set('antrian', S.antrian);
     S.sync = 'ok';
   } catch (e) { S.sync = 'off'; }
@@ -261,12 +283,12 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 
 /* ---------- hitung ---------- */
 function sums(k) {
-  const o = {masuk: 0, keluar: 0, tf: 0, kat: {}, src: {}};
+  const o = {masuk: 0, keluar: 0, tf: 0, topup: 0, kat: {}, src: {}, tfk: {}};
   allTrx().forEach(t => {
     if (ym(t.tanggal) !== k) return;
     if (t.jenis === 'Pemasukan') { o.masuk += t.jumlah; o.src[t.kategori] = (o.src[t.kategori] || 0) + t.jumlah; }
     else if (t.jenis === 'Pengeluaran') { o.keluar += t.jumlah; o.kat[t.kategori] = (o.kat[t.kategori] || 0) + t.jumlah; }
-    else if (t.jenis === 'Transfer') o.tf += t.jumlah;
+    else if (t.jenis === 'Transfer') { o.tf += t.jumlah; o.tfk[t.kategori] = (o.tfk[t.kategori] || 0) + t.jumlah; if (/top ?up/i.test(t.kategori)) o.topup += t.jumlah; }
   });
   return o;
 }
@@ -305,8 +327,9 @@ function vBeranda() {
     <div class="meter" aria-label="${pct}% pemasukan terpakai"><i style="width:${pct}%"></i></div>
     <div class="hint">${pct}% pemasukan bulan ini sudah terpakai</div>
     <div class="row2"><div><small>Pemasukan</small><b>${rp(o.masuk)}</b></div><div><small>Pengeluaran</small><b>${rp(o.keluar)}</b></div></div>
-    ${o.tf ? `<div class="hint">${ic('wallet').replace('class="ic"', 'class="ic" style="width:16px;height:16px;vertical-align:-3px"')} Top up e-wallet bulan ini ${rp(o.tf)}</div>` : ''}
+    ${o.topup ? `<div class="hint">${ic('wallet').replace('class="ic"', 'class="ic" style="width:16px;height:16px;vertical-align:-3px"')} Top up e-wallet bulan ini ${rp(o.topup)}</div>` : ''}
   </section>
+  ${invCard()}
   <h2>Catat cepat</h2>
   <div class="cats">${pick.map(c => `<button class="cat" data-quick="${esc(c.nama)}"><span class="b">${ic(iconOf(c.nama))}</span>${esc(c.nama)}</button>`).join('')}<button class="cat" data-quick="__tf"><span class="b">${ic('wallet')}</span>Top up</button></div>
   <h2>Terakhir dicatat <button data-go="riwayat">Lihat semua</button></h2>
@@ -336,8 +359,8 @@ function vRingkasan() {
   <div class="card"><button class="barsbtn" data-big="bars" aria-label="Perbesar grafik 6 bulan"><div class="bars">${months.map(x => `<div class="bar ${x.m === k ? 'cur' : ''}"><div class="pair"><span style="height:${(x.masuk / max * 100).toFixed(1)}%;background:var(--in)" title="Masuk ${rp(x.masuk)}"></span><span style="height:${(x.keluar / max * 100).toFixed(1)}%;background:var(--out)" title="Keluar ${rp(x.keluar)}"></span></div><small>${BLN[+x.m.slice(5) - 1].slice(0, 3)}</small></div>`).join('')}</div></button><div class="key"><span><i style="background:var(--in)"></i>Masuk</span><span><i style="background:var(--out)"></i>Keluar</span></div></div>
   <h2>Sumber pemasukan</h2>
   <div class="card"><div class="leg" style="padding:14px 0">${src.length ? legend(src, o.masuk, false, 'Pemasukan') : '<div class="empty">Belum ada pemasukan di bulan ini.</div>'}</div></div>
-  <h2>Top up e-wallet</h2>
-  <div class="card"><div class="row" style="cursor:default"><span class="b">${ic('wallet')}</span><span class="t"><b>${rp(o.tf)}</b><small>Dipindah ke ShopeePay/GoPay. Tidak dihitung sebagai pengeluaran.</small></span></div></div>`;
+  <h2>Transfer (pindah dana)</h2><p class="meta" style="margin:-6px 2px 10px">Top up e-wallet dan beli/jual investasi. Tidak dihitung sebagai pengeluaran.</p>
+  <div class="card">${Object.keys(o.tfk).length ? Object.entries(o.tfk).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<button class="row" data-katlist="${esc(k)}" data-kj="Transfer"><span class="b">${ic(iconOf(k))}</span><span class="t"><b>${esc(k)}</b><small>Ketuk untuk rincian</small></span><span class="amt tf">${rp(v)}</span></button>`).join('') : '<div class="empty">Belum ada transfer di bulan ini.</div>'}</div>`;
 }
 
 function dayTot(ts) {
@@ -349,7 +372,7 @@ function dayTot(ts) {
 }
 function vRiwayat() {
   const q = S.q.trim().toLowerCase();
-  const map = {Semua: null, Keluar: 'Pengeluaran', Masuk: 'Pemasukan', 'Top up': 'Transfer'};
+  const map = {Semua: null, Keluar: 'Pengeluaran', Masuk: 'Pemasukan', Transfer: 'Transfer'};
   const list = sorted(allTrx()).filter(t => (!map[S.filter] || t.jenis === map[S.filter]) && (!q || (t.keterangan + ' ' + t.kategori + ' ' + t.oleh + ' ' + t.metode).toLowerCase().includes(q)));
   const groups = {}; list.forEach(t => (groups[t.tanggal] = groups[t.tanggal] || []).push(t));
   return `<div class="top"><div><div class="sub">${list.length} transaksi</div><h1>Riwayat</h1></div></div>
@@ -386,7 +409,7 @@ function render() {
   $('#nav').hidden = false;
   document.querySelectorAll('.nav [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === S.tab));
   const keepQ = document.activeElement && document.activeElement.id === 'q';
-  app.innerHTML = `<div class="wrap">${({beranda: vBeranda, ringkasan: vRingkasan, riwayat: vRiwayat, atur: vAtur})[S.tab]()}</div>`;
+  app.innerHTML = `<div class="wrap">${({beranda: vBeranda, ringkasan: vRingkasan, riwayat: vRiwayat, atur: vAtur, investasi: vInvestasi})[S.tab]()}</div>`;
   if (keepQ) { const q = $('#q'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
   renderSync();
 }
@@ -398,7 +421,7 @@ function closeSheet() { $('#scrim').classList.remove('show'); }
 function openCatat(preset, edit) {
   Object.assign(F, {jenis: 'Pengeluaran', kategori: '', jumlah: '', keterangan: '', tanggal: today(), metode: '', editId: ''});
   if (edit) { Object.assign(F, {jenis: edit.jenis, kategori: edit.kategori, jumlah: String(edit.jumlah), keterangan: edit.keterangan || '', tanggal: edit.tanggal, metode: edit.metode || '', editId: edit.id}); drawCatat(); return; }
-  if (preset === '__tf') { F.jenis = 'Transfer'; F.kategori = (S.kategori.find(c => c.jenis === 'Transfer') || {}).nama || 'Top Up E-wallet'; }
+  if (preset === '__tf') { F.jenis = 'Transfer'; F.kategori = (S.kategori.find(c => c.jenis === 'Transfer' && /top ?up/i.test(c.nama)) || S.kategori.find(c => c.jenis === 'Transfer') || {}).nama || 'Top Up E-wallet'; }
   else if (preset) F.kategori = preset;
   drawCatat(); setTimeout(() => { const a = $('#amt'); if (a) a.focus(); }, 60);
 }
@@ -409,11 +432,11 @@ function drawCatat() {
   if (F.kategori && !cats.some(c => c.nama === F.kategori)) cats.push({nama: F.kategori, jenis: F.jenis});
   openSheet(`<form id="catatForm" novalidate>
     <div class="sheethead"><h3>${F.editId ? 'Ubah transaksi' : 'Catat transaksi'}</h3><button type="button" class="iconbtn" data-close aria-label="Tutup">${ic('x')}</button></div>
-    <div class="seg">${[['Pengeluaran', 'Keluar'], ['Pemasukan', 'Masuk'], ['Transfer', 'Top up']].map(([j, l]) => `<button type="button" data-jenis="${j}" class="${F.jenis === j ? 'on' : ''}">${l}</button>`).join('')}</div>
+    <div class="seg">${[['Pengeluaran', 'Keluar'], ['Pemasukan', 'Masuk'], ['Transfer', 'Transfer']].map(([j, l]) => `<button type="button" data-jenis="${j}" class="${F.jenis === j ? 'on' : ''}">${l}</button>`).join('')}</div>
     <div class="amount"><span>Rp</span><input id="amt" inputmode="numeric" autocomplete="off" placeholder="0" value="${F.jumlah ? Number(F.jumlah).toLocaleString('id-ID') : ''}" aria-label="Jumlah"></div>
     <div class="flabel">Kategori</div>
     <div class="cats">${cats.map(c => `<button type="button" class="cat ${F.kategori === c.nama ? 'on' : ''}" data-kat="${esc(c.nama)}"><span class="b">${ic(iconOf(c.nama))}</span>${esc(c.nama)}</button>`).join('')}</div>
-    <div class="field">${ic('list-details')}<input id="ket" placeholder="${F.jenis === 'Transfer' ? 'Top up GoPay' : 'Makan siang, bensin, popok…'}" value="${esc(F.keterangan)}" maxlength="200" aria-label="Keterangan"></div>
+    <div class="field">${ic('list-details')}<input id="ket" placeholder="${F.jenis === 'Transfer' ? 'Top up GoPay, beli emas Jago…' : 'Makan siang, bensin, popok…'}" value="${esc(F.keterangan)}" maxlength="200" aria-label="Keterangan"></div>
     <div class="field">${ic('calendar')}<input id="tgl" type="date" value="${esc(F.tanggal)}" aria-label="Tanggal"></div>
     <div class="flabel">Metode</div>
     <div class="chips" style="flex-wrap:wrap">${METODE.map(m => `<button type="button" class="chip ${F.metode === m ? 'on' : ''}" data-metode="${m}">${m}</button>`).join('')}</div>
@@ -491,11 +514,107 @@ function openBig(kind) {
     <table class="bt"><thead><tr><th>Bulan</th><th>Masuk</th><th>Keluar</th><th>Sisa</th></tr></thead><tbody>${months.slice().reverse().map(x => `<tr><td>${ymLabel(x.m)}</td><td style="color:var(--in)">${rpS(x.masuk)}</td><td style="color:var(--out)">${rpS(x.keluar)}</td><td style="font-weight:600">${rpS(x.masuk - x.keluar)}</td></tr>`).join('')}</tbody></table>`);
 }
 
+/* ---------- investasi ---------- */
+const JENIS_INV = [['Emas', 'coins', '#E0A21B'], ['Saham', 'chart-line', '#2F5BE0'], ['Reksadana', 'plant-2', '#17A673']];
+const APP_INV = {Emas: ['Jago (Treasury)', 'Pluang'], Saham: ['Ajaib', 'Stockbit', 'IPOT'], Reksadana: ['Bibit']};
+const PEMILIK = NAMA.concat('Berdua');
+const nilaiInv = a => a.nilai != null ? a.nilai : a.jenis === 'Reksadana' ? a.manual : a.harga != null ? (a.jenis === 'Saham' ? a.jumlah * 100 * a.harga : a.jumlah * a.harga) : null;
+const fmtNum = (n, d) => Number(n || 0).toLocaleString('id-ID', {maximumFractionDigits: d == null ? 4 : d});
+const parseNum = v => { if (typeof v === 'number') return v; const s = String(v || '').trim(); if (!s) return 0; return +s.replace(/\./g, '').replace(',', '.') || 0; };
+function invSum(list) {
+  const o = {nilai: 0, modal: 0, kurang: 0, per: {}};
+  list.forEach(a => { const v = nilaiInv(a); o.modal += a.modal; if (v == null) { o.kurang++; o.nilai += a.modal; } else o.nilai += v; o.per[a.jenis] = (o.per[a.jenis] || 0) + (v == null ? a.modal : v); });
+  return o;
+}
+const gainHtml = (v, m) => { if (!m || v == null) return ''; const g = v - m, p = g / m * 100; return `<small class="gain ${g >= 0 ? 'up' : 'dn'}">${g >= 0 ? '+' : '-'}${rpS(Math.abs(g)).replace('-', '')} (${g >= 0 ? '+' : ''}${p.toLocaleString('id-ID', {maximumFractionDigits: 1})}%)</small>`; };
+function invCard() {
+  if (!S.inv.length) return `<button class="invcard" data-go="investasi"><span class="b">${ic('coins')}</span><span class="t" style="flex:1"><b style="font-size:15px">Investasi</b><small>Catat emas, saham, dan reksadana kalian</small></span>${ic('chevron-right')}</button>`;
+  const o = invSum(S.inv);
+  return `<button class="invcard" data-go="investasi"><span class="b">${ic('coins')}</span><span class="t" style="flex:1"><small>Investasi</small><b>${rp(o.nilai)}</b>${gainHtml(o.nilai, o.modal)}</span>${ic('chevron-right')}</button>`;
+}
+function vInvestasi() {
+  const list = S.inv.filter(a => S.invOwner === 'Semua' || a.pemilik === S.invOwner);
+  const o = invSum(list), tot = o.nilai || 1;
+  const owners = ['Semua'].concat(PEMILIK.filter(p => S.inv.some(a => a.pemilik === p)));
+  return `<div class="top"><div style="display:flex;align-items:center;gap:4px"><button class="iconbtn" data-go="beranda" aria-label="Kembali ke Beranda" style="margin-left:-12px">${ic('arrow-left')}</button><div><div class="sub">Portofolio</div><h1>Investasi</h1></div></div><button class="iconbtn" id="invNew" aria-label="Tambah aset" style="color:var(--brand2)">${ic('plus')}</button></div>
+  ${syncBanner()}
+  ${owners.length > 2 ? `<div class="chips">${owners.map(p => `<button class="chip ${S.invOwner === p ? 'on' : ''}" data-owner="${esc(p)}">${esc(p)}</button>`).join('')}</div>` : ''}
+  <section class="hero" style="padding-bottom:16px">
+    <svg class="deco" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.2"><use href="#i-coins"/></svg>
+    <div class="lbl">Total nilai investasi${S.invOwner !== 'Semua' ? ' · ' + esc(S.invOwner) : ''}</div>
+    <div class="big" style="margin-bottom:4px">${rp(o.nilai)}</div>
+    <div class="hint" style="margin-top:0">Modal ${rp(o.modal)}${o.modal ? ` · <b style="color:${o.nilai >= o.modal ? '#9FF0C6' : '#FFB4AE'}">${o.nilai >= o.modal ? '+' : '-'}${rp(Math.abs(o.nilai - o.modal))} (${o.nilai >= o.modal ? '+' : ''}${((o.nilai - o.modal) / o.modal * 100).toLocaleString('id-ID', {maximumFractionDigits: 1})}%)</b>` : ''}</div>
+    ${list.length ? `<div class="alloc">${JENIS_INV.filter(([j]) => o.per[j]).map(([j, , c]) => `<span style="width:${(o.per[j] / tot * 100).toFixed(1)}%;background:${c}"></span>`).join('')}</div>
+    <div class="akey">${JENIS_INV.filter(([j]) => o.per[j]).map(([j, , c]) => `<span><i style="background:${c}"></i>${j} ${(o.per[j] / tot * 100).toLocaleString('id-ID', {maximumFractionDigits: 0})}%</span>`).join('')}</div>` : ''}
+  </section>
+  ${list.length ? JENIS_INV.map(([j, icn, col]) => { const L = list.filter(a => a.jenis === j); if (!L.length) return ''; const sub = invSum(L);
+    return `<div class="secth"><span>${j}</span><span>${rp(sub.nilai)}</span></div><div class="card">${L.map(a => { const v = nilaiInv(a);
+      const title = a.jenis === 'Saham' ? `${esc(a.kode)} · ${esc(a.aplikasi)}` : esc(a.aplikasi || a.jenis);
+      const info = a.jenis === 'Saham' ? `${fmtNum(a.jumlah, 0)} lot${a.harga != null ? ' · ' + rp(a.harga) + '/lembar' : ' · menunggu harga'}` : a.jenis === 'Emas' ? `${fmtNum(a.jumlah)} gram${a.harga != null ? ' · ±' + rp(a.harga) + '/gram' : ' · menunggu harga'}` : `Diperbarui ${a.diperbarui ? dayLabel(a.diperbarui).split(', ')[1] : '-'}`;
+      return `<button class="row" data-inv="${esc(a.id)}"><span class="b" style="color:${col}">${ic(icn)}</span><span class="t"><b>${title}</b><small><span class="tag" style="margin:0 6px 0 0">${esc(a.pemilik || '-')}</span>${info}</small></span><span class="amt">${v == null ? '<span style="color:var(--mut)">-</span>' : rp(v)}${gainHtml(v, a.modal)}</span></button>`; }).join('')}</div>`; }).join('')
+  : `<div class="card"><div class="empty">Belum ada aset. Ketuk tombol + di kanan atas untuk menambah emas, saham, atau reksadana.</div></div>`}
+  <p class="note">Harga saham dari Google Finance, bisa telat sampai 20 menit. Harga emas mengikuti harga emas dunia dan disesuaikan dengan harga jual yang kamu isi dari aplikasi, jadi bisa sedikit beda dengan angka di Jago atau Pluang. Nilai reksadana diisi dari aplikasi Bibit.</p>`;
+}
+const G = {};
+function openInv(a) {
+  Object.assign(G, a ? {id: a.id, jenis: a.jenis, aplikasi: a.aplikasi, kode: a.kode, jumlah: a.jumlah, modal: a.modal, manual: a.manual, pemilik: a.pemilik, acuan: '', lastAcuan: a.jenis === 'Emas' ? a.manual : 0, diperbarui: a.diperbarui, isNew: false}
+    : {id: uid(), jenis: 'Emas', aplikasi: '', kode: '', jumlah: '', modal: '', manual: '', pemilik: S.oleh, acuan: '', lastAcuan: 0, isNew: true});
+  if (a && a.jenis === 'Saham' && a.jumlah) G.avg = Math.round(a.modal / (a.jumlah * 100)); else G.avg = '';
+  drawInv();
+}
+function readInv() {
+  const v = id => { const e = $('#' + id); return e ? e.value : undefined; };
+  ['aplikasi', 'kode'].forEach(k => { const x = v('g_' + k); if (x !== undefined) G[k] = x; });
+  ['jumlah', 'modal', 'manual', 'acuan', 'avg'].forEach(k => { const x = v('g_' + k); if (x !== undefined) G[k] = String(x).trim() === '' ? '' : parseNum(x); });
+}
+function drawInv() {
+  const j = G.jenis, n = x => x === '' || x == null ? '' : fmtNum(x, j === 'Emas' && x === G.jumlah ? 4 : 0);
+  openSheet(`<form id="invForm" novalidate>
+    <div class="sheethead"><h3>${G.isNew ? 'Tambah aset' : 'Ubah aset'}</h3><button type="button" class="iconbtn" data-close aria-label="Tutup">${ic('x')}</button></div>
+    <div class="seg">${JENIS_INV.map(([x]) => `<button type="button" data-ijenis="${x}" class="${j === x ? 'on' : ''}">${x}</button>`).join('')}</div>
+    <div class="flabel">Aplikasi</div>
+    <div class="chips" style="flex-wrap:wrap;padding-bottom:0">${APP_INV[j].map(x => `<button type="button" class="chip ${G.aplikasi === x ? 'on' : ''}" data-iapp="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+    <div class="field"><input id="g_aplikasi" placeholder="Atau ketik nama aplikasi lain" value="${esc(G.aplikasi)}" maxlength="60" aria-label="Aplikasi"></div>
+    ${j === 'Saham' ? `<div class="fgrid"><div class="field"><label for="g_kode">Kode</label><input id="g_kode" placeholder="BBCA" value="${esc(G.kode)}" maxlength="4" autocapitalize="characters" style="text-transform:uppercase"></div><div class="field"><label for="g_jumlah">Lot</label><input id="g_jumlah" class="num" inputmode="numeric" placeholder="20" value="${n(G.jumlah)}"></div></div>
+      <div class="field"><label for="g_avg">Harga beli rata-rata</label><input id="g_avg" class="num" inputmode="numeric" placeholder="9.200 per lembar" value="${n(G.avg)}"></div>
+      <p class="note">Harga rata-rata ada di menu portofolio aplikasi sahammu. Harga terkini diambil otomatis.</p>` : ''}
+    ${j === 'Emas' ? `<div class="field"><label for="g_jumlah">Jumlah gram</label><input id="g_jumlah" inputmode="decimal" placeholder="15,2" value="${G.jumlah === '' ? '' : fmtNum(G.jumlah)}"></div>
+      <div class="field"><label for="g_modal">Total modal</label><input id="g_modal" class="num" inputmode="numeric" placeholder="Rp" value="${n(G.modal)}"></div>
+      <div class="field"><label for="g_acuan">Harga jual/gram di aplikasi</label><input id="g_acuan" class="num" inputmode="numeric" placeholder="${G.lastAcuan ? 'terakhir ' + rp(G.lastAcuan) : 'opsional'}" value="${n(G.acuan)}"></div>
+      <p class="note">Isi harga jual per gram yang tertera di aplikasi (sekali aja, atau kalau angkanya mulai beda jauh). Dari situ harga ikut bergerak otomatis mengikuti emas dunia.</p>` : ''}
+    ${j === 'Reksadana' ? `<div class="field"><label for="g_manual">Nilai sekarang</label><input id="g_manual" class="num" inputmode="numeric" placeholder="Rp" value="${n(G.manual)}"></div>
+      <div class="field"><label for="g_modal">Total modal</label><input id="g_modal" class="num" inputmode="numeric" placeholder="Rp" value="${n(G.modal)}"></div>
+      <p class="note">Dua angka ini ada di halaman portofolio Bibit. Perbarui sesekali, misalnya seminggu sekali.</p>` : ''}
+    <div class="flabel">Pemilik</div>
+    <div class="chips" style="flex-wrap:wrap">${PEMILIK.map(p => `<button type="button" class="chip ${G.pemilik === p ? 'on' : ''}" data-iown="${esc(p)}">${esc(p)}</button>`).join('')}</div>
+    <div class="err" id="invErr"></div>
+    <button class="btn" type="submit" id="invSave">${G.isNew ? 'Tambah' : 'Simpan perubahan'}</button>
+    ${G.isNew ? '' : `<div id="invDelBox"><button type="button" class="btn danger" id="invAskDel">${ic('trash')} Hapus aset</button></div>`}
+  </form>`);
+}
+async function saveInv() {
+  readInv();
+  const err = $('#invErr'), j = G.jenis, item = {id: G.id, jenis: j, aplikasi: String(G.aplikasi || '').trim(), pemilik: G.pemilik, kode: '', jumlah: 0, modal: 0, manual: 0, acuanBaru: 0};
+  if (!item.aplikasi) { err.textContent = 'Pilih atau ketik aplikasinya.'; return; }
+  if (!item.pemilik) { err.textContent = 'Pilih pemiliknya.'; return; }
+  if (j === 'Saham') { item.kode = String(G.kode || '').trim().toUpperCase(); item.jumlah = parseNum(G.jumlah); const avg = parseNum(G.avg); item.modal = Math.round(avg * item.jumlah * 100);
+    if (!/^[A-Z]{4}$/.test(item.kode)) { err.textContent = 'Kode saham 4 huruf, misalnya BBCA.'; return; }
+    if (!(item.jumlah > 0)) { err.textContent = 'Isi jumlah lot.'; return; } }
+  if (j === 'Emas') { item.jumlah = parseNum(G.jumlah); item.modal = parseNum(G.modal); item.acuanBaru = parseNum(G.acuan);
+    if (!(item.jumlah > 0)) { err.textContent = 'Isi jumlah gram.'; return; } }
+  if (j === 'Reksadana') { item.manual = parseNum(G.manual); item.modal = parseNum(G.modal);
+    if (!(item.manual > 0)) { err.textContent = 'Isi nilai sekarang dari Bibit.'; return; } }
+  const btn = $('#invSave'); btn.textContent = 'Menyimpan…'; btn.disabled = true;
+  try { const r = await api({action: 'invSave', item}); if (!r.ok) throw new Error(r.error); }
+  catch (e) { btn.textContent = G.isNew ? 'Tambah' : 'Simpan perubahan'; btn.disabled = false; err.textContent = /tidak dikenal/i.test(e.message) ? 'Apps Script belum diperbarui. Deploy versi baru Code.gs dulu.' : /Kode|Jenis|negatif|Tab/.test(e.message) ? e.message : 'Gagal menyimpan. Cek koneksi lalu coba lagi.'; return; }
+  closeSheet(); toast(G.isNew ? 'Aset ditambahkan' : 'Aset diperbarui'); await load();
+}
+
 /* ---------- rincian kategori ---------- */
 function openKat(k, jenis) {
   const list = sorted(allTrx().filter(t => ym(t.tanggal) === S.bulan && t.kategori === k && t.jenis === jenis));
   const total = list.reduce((a, t) => a + t.jumlah, 0);
-  const c = jenis === 'Pemasukan' ? 'in' : 'out';
+  const c = jenis === 'Pemasukan' ? 'in' : jenis === 'Transfer' ? 'tf' : 'out';
   openSheet(`<div class="sheethead"><h3>${esc(k)}</h3><button type="button" class="iconbtn" data-close aria-label="Tutup">${ic('x')}</button></div>
     <p class="meta" style="margin:0">${ymLabel(S.bulan)} · ${list.length} transaksi</p>
     <div class="amount"><span class="amt ${c}" style="font-size:32px;font-weight:700">${rp(total)}</span></div>
@@ -530,7 +649,7 @@ function toast(msg, undo) {
   $('#toast').classList.add('show'); clearTimeout(tt); tt = setTimeout(() => $('#toast').classList.remove('show'), undo ? 5000 : 2500);
 }
 
-function logout(msg) { S.pin = ''; S.trx = []; S.kategori = []; S.antrian = []; ['pin', 'trx', 'kategori', 'antrian', 'lastSync'].forEach(LS.del); S.loginMsg = msg; render(); }
+function logout(msg) { S.pin = ''; S.trx = []; S.kategori = []; S.antrian = []; S.inv = []; ['pin', 'trx', 'kategori', 'antrian', 'lastSync', 'inv'].forEach(LS.del); S.loginMsg = msg; render(); }
 
 /* ---------- event ---------- */
 document.addEventListener('click', e => {
@@ -545,6 +664,14 @@ document.addEventListener('click', e => {
   if (d.filter) { S.filter = d.filter; render(); return; }
   if (d.jenis) { readForm(); if (F.jenis !== d.jenis) { F.jenis = d.jenis; F.kategori = ''; } drawCatat(); return; }
   if (d.big) return openBig(d.big);
+  if (el.id === 'invNew') return openInv(null);
+  if (d.inv) return openInv(S.inv.find(a => a.id === d.inv));
+  if (d.owner) { S.invOwner = d.owner; render(); return; }
+  if (d.ijenis) { readInv(); if (G.jenis !== d.ijenis) { G.jenis = d.ijenis; G.aplikasi = ''; } drawInv(); return; }
+  if (d.iapp) { readInv(); G.aplikasi = d.iapp; drawInv(); return; }
+  if (d.iown) { readInv(); G.pemilik = d.iown; drawInv(); return; }
+  if (el.id === 'invAskDel') { $('#invDelBox').innerHTML = `<p class="meta" style="margin:16px 0 0">Hapus aset ini dari daftar investasi?</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button type="button" class="btn ghost" data-close>Batal</button><button type="button" class="btn" style="background:var(--out)" id="invDoDel">Hapus</button></div>`; return; }
+  if (el.id === 'invDoDel') { (async () => { try { const r = await api({action: 'invDelete', id: G.id}); if (!r.ok) throw new Error(r.error); closeSheet(); toast('Aset dihapus'); load(); } catch (x) { $('#invErr').textContent = 'Gagal menghapus. Cek koneksi lalu coba lagi.'; } })(); return; }
   if (d.katlist) return openKat(d.katlist, d.kj);
   if (d.kat) { readForm(); F.kategori = d.kat; drawCatat(); return; }
   if (d.metode) { readForm(); F.metode = F.metode === d.metode ? '' : d.metode; drawCatat(); return; }
@@ -558,12 +685,14 @@ document.addEventListener('click', e => {
 $('#scrim').addEventListener('click', e => { if (e.target.id === 'scrim') closeSheet(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
 document.addEventListener('input', e => {
+  if (e.target.classList && e.target.classList.contains('num')) { const v = e.target.value.replace(/\D/g, '').replace(/^0+/, '').slice(0, 13); e.target.value = v ? Number(v).toLocaleString('id-ID') : ''; const er = $('#invErr'); if (er) er.textContent = ''; }
   if (e.target.id === 'amt') { const v = e.target.value.replace(/\D/g, '').replace(/^0+/, '').slice(0, 12); e.target.value = v ? Number(v).toLocaleString('id-ID') : ''; $('#catatErr').textContent = ''; }
   if (e.target.id === 'q') { S.q = e.target.value; render(); }
 });
 document.addEventListener('submit', async e => {
   e.preventDefault();
   if (e.target.id === 'catatForm') return saveCatat();
+  if (e.target.id === 'invForm') return saveInv();
   if (e.target.id === 'loginForm') {
     const pin = $('#pin').value.trim(), err = $('#loginErr');
     if (!S.oleh) { err.textContent = 'Pilih dulu siapa yang pakai HP ini.'; return; }
