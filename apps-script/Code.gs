@@ -47,7 +47,8 @@ function handle_(p) {
       case 'ping':
         return json_({ ok: true });
       case 'data':
-        return json_({ ok: true, kategori: kategori_(), transaksi: transaksi_(), investasi: investasi_() });
+        const tr = transaksi_();
+        return json_({ ok: true, kategori: kategori_(), transaksi: tr.list, saldoAwal: saldoAwalSheet_() + tr.sebelum, investasi: investasi_() });
       case 'add':
         return json_(tambah_(p.items || [p.item]));
       case 'update':
@@ -95,8 +96,9 @@ function lastDataRow_(sh) {
 function transaksi_() {
   const sh = ss_().getSheetByName(SHEET_TRANSAKSI);
   const last = lastDataRow_(sh);
-  if (last < 2) return [];
+  if (last < 2) return { list: [], sebelum: 0 };
   const rows = sh.getRange(2, 1, last - 1, 9).getValues();
+  let sebelum = 0;
   const batas = new Date();
   batas.setMonth(batas.getMonth() - BULAN_DIAMBIL);
   batas.setDate(1);
@@ -104,7 +106,8 @@ function transaksi_() {
   const out = [];
   rows.forEach((r, i) => {
     const tgl = r[0];
-    if (!(tgl instanceof Date) || tgl < batas) return;
+    if (!(tgl instanceof Date)) return;
+    if (tgl < batas) { sebelum += kasDelta_(String(r[1]), String(r[2]), Number(r[4]) || 0); return; }
     out.push({
       row: i + 2,
       tanggal: Utilities.formatDate(tgl, tz, 'yyyy-MM-dd'),
@@ -117,7 +120,26 @@ function transaksi_() {
       id: String(r[8] || '')
     });
   });
-  return out;
+  return { list: out, sebelum: sebelum };
+}
+
+// Perubahan saldo kas: beli investasi mengurangi, jual investasi menambah, top up netral.
+function kasDelta_(jenis, kategori, jumlah) {
+  if (jenis === 'Pemasukan') return jumlah;
+  if (jenis === 'Pengeluaran') return -jumlah;
+  if (jenis === 'Transfer') {
+    if (/beli investasi/i.test(kategori)) return -jumlah;
+    if (/jual investasi/i.test(kategori)) return jumlah;
+  }
+  return 0;
+}
+
+// Saldo sebelum mulai mencatat, dari sel "Saldo awal" di tab Ringkasan.
+function saldoAwalSheet_() {
+  const sh = ss_().getSheetByName('Ringkasan');
+  if (!sh) return 0;
+  const v = sh.getRange('B3').getValue();
+  return typeof v === 'number' ? v : 0;
 }
 
 function tambah_(items) {

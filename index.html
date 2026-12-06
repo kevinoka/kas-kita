@@ -203,7 +203,7 @@ const LS = {
 
 const S = {
   pin: LS.get('pin', ''), oleh: LS.get('oleh', ''),
-  kategori: LS.get('kategori', []), trx: LS.get('trx', []), inv: LS.get('inv', []), invOwner: 'Semua', antrian: LS.get('antrian', []),
+  kategori: LS.get('kategori', []), trx: LS.get('trx', []), inv: LS.get('inv', []), saldoAwal: LS.get('saldoAwal', 0), invOwner: 'Semua', antrian: LS.get('antrian', []),
   hide: LS.get('hide', false), tab: 'beranda', bulan: ym(today()), rbulan: ym(today()), filter: 'Semua', q: '', sync: 'idle', lastSync: LS.get('lastSync', 0)
 };
 
@@ -237,7 +237,7 @@ const demoNilai = a => a.jenis === 'Saham' ? a.jumlah * 100 * a.harga : a.jenis 
 async function demoApi(b) {
   await new Promise(r => setTimeout(r, 250));
   if (b.action === 'ping') return {ok: true};
-  if (b.action === 'data') return {ok: true, kategori: demo.kat, transaksi: demo.t.map((x, i) => ({...x, row: i + 2})), investasi: demo.inv.map(a => ({...a, nilai: demoNilai(a)}))};
+  if (b.action === 'data') return {ok: true, saldoAwal: 0, kategori: demo.kat, transaksi: demo.t.map((x, i) => ({...x, row: i + 2})), investasi: demo.inv.map(a => ({...a, nilai: demoNilai(a)}))};
   if (b.action === 'invSave') { const it = b.item; if (it.jenis === 'Saham' && !/^[A-Z]{4}$/.test(String(it.kode || '').toUpperCase())) return {ok: false, error: 'Kode saham harus 4 huruf, misalnya BBCA'}; let x = demo.inv.find(a => a.id === it.id); if (!x) { x = {id: it.id}; demo.inv.push(x); } Object.assign(x, {jenis: it.jenis, aplikasi: it.aplikasi, kode: String(it.kode || '').toUpperCase(), jumlah: +it.jumlah || 0, modal: +it.modal || 0, produk: it.produk || '', manual: (it.jenis === 'Reksadana' || it.jenis === 'Obligasi') ? +it.manual || 0 : (+it.acuanBaru || x.manual || 0), pemilik: it.pemilik, diperbarui: today(), harga: it.jenis === 'Saham' ? (x.harga || 5000) : it.jenis === 'Emas' ? (+it.acuanBaru || x.harga || 1650000) : null}); return {ok: true}; }
   if (b.action === 'invDelete') { const i = demo.inv.findIndex(a => a.id === b.id); if (i < 0) return {ok: false, error: 'Aset tidak ditemukan'}; demo.inv.splice(i, 1); return {ok: true}; }
   if (b.action === 'add') { b.items.forEach(it => { if (!demo.t.some(x => x.id === it.id)) demo.t.push({...it}); }); return {ok: true}; }
@@ -264,7 +264,7 @@ async function load() {
   try {
     const d = await api({action: 'data'});
     if (!d.ok) { if (d.error === 'PIN salah') return logout('PIN sudah berubah. Masuk lagi dengan PIN baru.'); throw new Error(d.error); }
-    S.kategori = d.kategori; S.trx = d.transaksi; S.inv = d.investasi || []; S.lastSync = Date.now();
+    S.kategori = d.kategori; S.trx = d.transaksi; S.inv = d.investasi || []; S.saldoAwal = Number(d.saldoAwal) || 0; S.lastSync = Date.now(); LS.set('saldoAwal', S.saldoAwal);
     LS.set('kategori', S.kategori); LS.set('trx', S.trx); LS.set('inv', S.inv); LS.set('lastSync', S.lastSync);
     const ids = new Set(S.trx.map(t => t.id)); S.antrian = S.antrian.filter(t => !ids.has(t.id)); LS.set('antrian', S.antrian);
     S.sync = 'ok';
@@ -295,6 +295,9 @@ function sums(k) {
   });
   return o;
 }
+const kasDelta = t => t.jenis === 'Pemasukan' ? t.jumlah : t.jenis === 'Pengeluaran' ? -t.jumlah : t.jenis === 'Transfer' ? (/beli investasi/i.test(t.kategori) ? -t.jumlah : /jual investasi/i.test(t.kategori) ? t.jumlah : 0) : 0;
+const saldoSampai = k => S.saldoAwal + allTrx().reduce((a, t) => a + (!k || ym(t.tanggal) <= k ? kasDelta(t) : 0), 0);
+const minus = n => (n < 0 ? '-' : '') + rp(Math.abs(n));
 const sorted = list => list.slice().sort((a, b) => b.tanggal.localeCompare(a.tanggal) || (b.row || 1e9) - (a.row || 1e9));
 const sig = t => t.jenis === 'Pemasukan' ? ['in', '+'] : t.jenis === 'Transfer' ? ['tf', ''] : ['out', '-'];
 
@@ -315,8 +318,8 @@ function syncBanner() {
 function renderSync() { const b = $('#syncbtn'); if (b) b.classList.toggle('spin', S.sync === 'busy'); }
 
 function vBeranda() {
-  const k = ym(today()), o = sums(k), sisa = o.masuk - o.keluar;
-  const pct = o.masuk ? Math.min(100, Math.round(o.keluar / o.masuk * 100)) : (o.keluar ? 100 : 0);
+  const k = ym(today()), o = sums(k), prev = shiftYm(k, -1), saldo = saldoSampai(null), sisaLalu = saldoSampai(prev), sel = o.masuk - o.keluar;
+  const invBeli = allTrx().filter(t => ym(t.tanggal) === k && t.jenis === 'Transfer' && /beli investasi/i.test(t.kategori)).reduce((a, t) => a + t.jumlah, 0);
   const quick = S.kategori.filter(c => c.jenis === 'Pengeluaran');
   const freq = {}; allTrx().forEach(t => { if (t.jenis === 'Pengeluaran' && t.oleh) freq[t.kategori] = (freq[t.kategori] || 0) + 1; });
   const pick = quick.slice().sort((a, b) => (freq[b.nama] || 0) - (freq[a.nama] || 0)).slice(0, 7);
@@ -325,11 +328,11 @@ function vBeranda() {
   ${syncBanner()}
   <section class="hero">
     <svg class="deco" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.2"><use href="#i-wallet"/></svg>
-    <div class="lbl">Sisa ${BLN[+k.slice(5) - 1]}</div>
-    <div class="big">${sisa < 0 ? '-' : ''}${rp(Math.abs(sisa))}</div>
-    <div class="meter" aria-label="${pct}% pemasukan terpakai"><i style="width:${pct}%"></i></div>
-    <div class="hint">${pct}% pemasukan bulan ini sudah terpakai</div>
-    <div class="row2"><div><small>Pemasukan</small><b>${rp(o.masuk)}</b></div><div><small>Pengeluaran</small><b>${rp(o.keluar)}</b></div></div>
+    <div class="lbl">Saldo kas sekarang</div>
+    <div class="big">${minus(saldo)}</div>
+    <div class="hint" style="margin-top:0">${allTrx().some(t => ym(t.tanggal) <= prev) || S.saldoAwal ? `Termasuk sisa ${BLN[+prev.slice(5) - 1]} ${minus(sisaLalu)}` : 'Saldo dihitung dari semua transaksi yang tercatat'}</div>
+    <div class="row2"><div><small>Masuk ${BLN[+k.slice(5) - 1]}</small><b>${rp(o.masuk)}</b></div><div><small>Keluar ${BLN[+k.slice(5) - 1]}</small><b>${rp(o.keluar)}</b></div></div>
+    <div class="hint">Bulan ini ${sel >= 0 ? 'surplus' : 'minus'} ${rp(Math.abs(sel))}${invBeli ? ` · beli investasi ${rp(invBeli)}` : ''}</div>
     ${o.topup ? `<div class="hint">${ic('wallet').replace('class="ic"', 'class="ic" style="width:16px;height:16px;vertical-align:-3px"')} Top up e-wallet bulan ini ${rp(o.topup)}</div>` : ''}
   </section>
   ${invCard()}
@@ -355,7 +358,7 @@ function vRingkasan() {
   const max = Math.max(1, ...months.map(x => Math.max(x.masuk, x.keluar)));
   return `<div class="top"><div><div class="sub">Ringkasan</div><h1>Uang ke mana saja</h1></div>${eyeBtn()}</div>
   <div class="monthbar"><button class="iconbtn" data-month="-1" aria-label="Bulan sebelumnya">${ic('chevron-left')}</button><b>${ymLabel(k)}</b><button class="iconbtn" data-month="1" aria-label="Bulan berikutnya">${ic('chevron-right')}</button></div>
-  <div class="stats"><div class="stat"><small>Masuk</small><b style="color:var(--in)">${rpS(o.masuk)}</b></div><div class="stat"><small>Keluar</small><b style="color:var(--out)">${rpS(o.keluar)}</b></div><div class="stat"><small>Sisa</small><b>${rpS(sisa)}</b></div></div>
+  <div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="stat"><small>Saldo awal bulan</small><b>${minus(saldoSampai(shiftYm(k, -1)))}</b></div><div class="stat"><small>Saldo akhir bulan</small><b>${minus(saldoSampai(k))}</b></div><div class="stat"><small>Masuk</small><b style="color:var(--in)">${rp(o.masuk)}</b></div><div class="stat"><small>Keluar</small><b style="color:var(--out)">${rp(o.keluar)}</b></div></div>
   <h2>Pengeluaran per kategori</h2><p class="meta" style="margin:-6px 2px 10px">Ketuk grafik untuk perbesar, ketuk kategori untuk lihat rinciannya.</p>
   <div class="card">${kat.length ? `<button class="donut" data-big="donut" aria-label="Perbesar grafik pengeluaran">${donutSvg(kat, o.keluar)}</button><div class="leg" style="padding:8px 0 14px">${legend(kat, o.keluar, true, 'Pengeluaran')}</div>` : '<div class="empty">Belum ada pengeluaran di bulan ini.</div>'}</div>
   <h2>6 bulan terakhir</h2><p class="meta" style="margin:-6px 2px 10px">Ketuk grafik untuk lihat angkanya.</p>
@@ -526,7 +529,7 @@ const LABEL_INV = {Obligasi: 'SBN & Obligasi'};
 const lblInv = j => LABEL_INV[j] || j;
 const MANUAL_INV = j => j === 'Reksadana' || j === 'Obligasi';
 const PRODUK = {Reksadana: ['Pasar Uang', 'Obligasi', 'Saham', 'Syariah'], Obligasi: ['SBN Retail', 'Obligasi FR']};
-const APP_INV = {Emas: ['Jago (Treasury)', 'Pluang'], Saham: ['Ajaib', 'Stockbit', 'IPOT'], Reksadana: ['Bibit'], Obligasi: ['Bibit']};
+const APP_INV = {Emas: ['Jago (Treasury)', 'Pluang', 'Emas fisik'], Saham: ['Ajaib', 'Stockbit', 'IPOT'], Reksadana: ['Bibit'], Obligasi: ['Bibit']};
 const PEMILIK = NAMA.concat('Berdua');
 const nilaiInv = a => a.nilai != null ? a.nilai : MANUAL_INV(a.jenis) ? a.manual : a.harga != null ? (a.jenis === 'Saham' ? a.jumlah * 100 * a.harga : a.jumlah * a.harga) : null;
 const fmtNum = (n, d) => Number(n || 0).toLocaleString('id-ID', {maximumFractionDigits: d == null ? 4 : d});
@@ -592,8 +595,8 @@ function drawInv() {
       <p class="note">Harga rata-rata ada di menu portofolio aplikasi sahammu. Harga terkini diambil otomatis.</p>` : ''}
     ${j === 'Emas' ? `<div class="field"><label for="g_jumlah">Jumlah gram</label><input id="g_jumlah" inputmode="decimal" placeholder="15,2" value="${G.jumlah === '' ? '' : fmtNum(G.jumlah)}"></div>
       <div class="field"><label for="g_modal">Total modal</label><input id="g_modal" class="num" inputmode="numeric" placeholder="Rp" value="${n(G.modal)}"></div>
-      <div class="field"><label for="g_acuan">Harga jual/gram di aplikasi</label><input id="g_acuan" class="num" inputmode="numeric" placeholder="${G.lastAcuan ? 'terakhir ' + rp(G.lastAcuan) : 'opsional'}" value="${n(G.acuan)}"></div>
-      <p class="note">Isi harga jual per gram yang tertera di aplikasi (sekali aja, atau kalau angkanya mulai beda jauh). Dari situ harga ikut bergerak otomatis mengikuti emas dunia.</p>` : ''}
+      <div class="field"><label for="g_acuan">${/fisik/i.test(G.aplikasi) ? 'Harga buyback/gram' : 'Harga jual/gram di aplikasi'}</label><input id="g_acuan" class="num" inputmode="numeric" placeholder="${G.lastAcuan ? 'terakhir ' + rp(G.lastAcuan) : 'opsional'}" value="${n(G.acuan)}"></div>
+      <p class="note">${/fisik/i.test(G.aplikasi) ? 'Untuk emas fisik, isi harga buyback (harga jual balik) per gram, misalnya dari logammulia.com untuk Antam atau dari toko tempat beli. Dari situ harga ikut bergerak otomatis mengikuti emas dunia.' : ''}${/fisik/i.test(G.aplikasi) ? '' : `Isi harga jual per gram yang tertera di aplikasi (sekali aja, atau kalau angkanya mulai beda jauh). Dari situ harga ikut bergerak otomatis mengikuti emas dunia.`}</p>` : ''}
     ${MANUAL_INV(j) ? `<div class="field"><label for="g_manual">Nilai sekarang</label><input id="g_manual" class="num" inputmode="numeric" placeholder="Rp" value="${n(G.manual)}"></div>
       <div class="field"><label for="g_modal">Total modal</label><input id="g_modal" class="num" inputmode="numeric" placeholder="Rp" value="${n(G.modal)}"></div>
       <p class="note">${j === 'Obligasi' ? 'Dua angka ini ada di portofolio Bibit. Untuk SBN Retail, nilai sekarang biasanya sama dengan nominal yang dibeli.' : 'Dua angka ini ada di halaman portofolio Bibit. Perbarui sesekali, misalnya seminggu sekali.'}</p>` : ''}
@@ -662,7 +665,7 @@ function toast(msg, undo) {
   $('#toast').classList.add('show'); clearTimeout(tt); tt = setTimeout(() => $('#toast').classList.remove('show'), undo ? 5000 : 2500);
 }
 
-function logout(msg) { S.pin = ''; S.trx = []; S.kategori = []; S.antrian = []; S.inv = []; ['pin', 'trx', 'kategori', 'antrian', 'lastSync', 'inv'].forEach(LS.del); S.loginMsg = msg; render(); }
+function logout(msg) { S.pin = ''; S.trx = []; S.kategori = []; S.antrian = []; S.inv = []; S.saldoAwal = 0; ['pin', 'trx', 'kategori', 'antrian', 'lastSync', 'inv', 'saldoAwal'].forEach(LS.del); S.loginMsg = msg; render(); }
 
 /* ---------- event ---------- */
 document.addEventListener('click', e => {
