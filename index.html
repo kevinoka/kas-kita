@@ -319,7 +319,9 @@ function renderSync() { const b = $('#syncbtn'); if (b) b.classList.toggle('spin
 
 function vBeranda() {
   const k = ym(today()), o = sums(k), prev = shiftYm(k, -1), saldo = saldoSampai(null), sisaLalu = saldoSampai(prev), sel = o.masuk - o.keluar;
-  const invBeli = allTrx().filter(t => ym(t.tanggal) === k && t.jenis === 'Transfer' && /beli investasi/i.test(t.kategori)).reduce((a, t) => a + t.jumlah, 0);
+  const tfSum = re => allTrx().filter(t => ym(t.tanggal) === k && t.jenis === 'Transfer' && re.test(t.kategori)).reduce((a, t) => a + t.jumlah, 0);
+  const invBeli = tfSum(/beli investasi/i), invJual = tfSum(/jual investasi/i), BL = BLN[+k.slice(5) - 1], BP = BLN[+prev.slice(5) - 1];
+  const adaLalu = allTrx().some(t => ym(t.tanggal) <= prev) || S.saldoAwal;
   const quick = S.kategori.filter(c => c.jenis === 'Pengeluaran');
   const freq = {}; allTrx().forEach(t => { if (t.jenis === 'Pengeluaran' && t.oleh) freq[t.kategori] = (freq[t.kategori] || 0) + 1; });
   const pick = quick.slice().sort((a, b) => (freq[b.nama] || 0) - (freq[a.nama] || 0)).slice(0, 7);
@@ -330,9 +332,8 @@ function vBeranda() {
     <svg class="deco" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.2"><use href="#i-wallet"/></svg>
     <div class="lbl">Saldo kas sekarang</div>
     <div class="big">${minus(saldo)}</div>
-    <div class="hint" style="margin-top:0">${allTrx().some(t => ym(t.tanggal) <= prev) || S.saldoAwal ? `Termasuk sisa ${BLN[+prev.slice(5) - 1]} ${minus(sisaLalu)}` : 'Saldo dihitung dari semua transaksi yang tercatat'}</div>
-    <div class="row2"><div><small>Masuk ${BLN[+k.slice(5) - 1]}</small><b>${rp(o.masuk)}</b></div><div><small>Keluar ${BLN[+k.slice(5) - 1]}</small><b>${rp(o.keluar)}</b></div></div>
-    <div class="hint">Bulan ini ${sel >= 0 ? 'surplus' : 'minus'} ${rp(Math.abs(sel))}${invBeli ? ` · beli investasi ${rp(invBeli)}` : ''}</div>
+    <div class="row2">${adaLalu ? `<div style="grid-column:1/-1"><small>Sisa ${BP}</small><b>${minus(sisaLalu)}</b></div>` : ''}<div><small>+ Masuk ${BL}</small><b style="color:#9FF0C6">${rp(o.masuk)}</b></div><div><small>− Keluar ${BL}</small><b style="color:#FFB4AE">${rp(o.keluar)}</b></div></div>
+    ${invBeli || invJual ? `<div class="hint">${[invBeli ? `Dikurangi beli investasi ${rp(invBeli)}` : '', invJual ? `ditambah jual investasi ${rp(invJual)}` : ''].filter(Boolean).join(', ')}</div>` : ''}
     ${o.topup ? `<div class="hint">${ic('wallet').replace('class="ic"', 'class="ic" style="width:16px;height:16px;vertical-align:-3px"')} Top up e-wallet bulan ini ${rp(o.topup)}</div>` : ''}
   </section>
   ${invCard()}
