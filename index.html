@@ -556,7 +556,7 @@ const LABEL_INV = {Obligasi: 'SBN & Obligasi'};
 const lblInv = j => LABEL_INV[j] || j;
 const MANUAL_INV = j => j === 'Reksadana' || j === 'Obligasi';
 const PRODUK = {Reksadana: ['Pasar Uang', 'Obligasi', 'Saham', 'Syariah'], Obligasi: ['SBN Retail', 'Obligasi FR']};
-const APP_INV = {Emas: ['Jago (Treasury)', 'Pluang', 'Emas fisik'], Saham: ['Ajaib', 'Stockbit', 'IPOT'], Reksadana: ['Bibit'], Obligasi: ['Bibit']};
+const APP_INV = {Emas: ['Jago (Treasury)', 'Pluang', 'Emas fisik'], Saham: ['Ajaib', 'Stockbit', 'IPOT', 'POEMS (Phillip)'], Reksadana: ['Bibit'], Obligasi: ['Bibit']};
 const PEMILIK = NAMA.concat('Berdua');
 const nilaiInv = a => a.nilai != null ? a.nilai : MANUAL_INV(a.jenis) ? a.manual : a.harga != null ? (a.jenis === 'Saham' ? a.jumlah * 100 * a.harga : a.jumlah * a.harga) : null;
 const fmtNum = (n, d) => Number(n || 0).toLocaleString('id-ID', {maximumFractionDigits: d == null ? 4 : d});
